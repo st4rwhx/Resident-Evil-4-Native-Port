@@ -364,7 +364,7 @@ int draw_home(const std::vector<HomeItem> &items, int &cursor, const Skin &sk, I
     const float ts = 20.0f * dp;
     // hauteurs : la grande entree prend la place de deux
     float total = 0.0f;
-    for (const auto &it : items) total += it.big ? 74.0f * dp : 42.0f * dp;
+    for (const auto &it : items) total += it.big ? 74.0f * dp : it.sub.empty() ? 42.0f * dp : 58.0f * dp;
     float y = std::max(y0, end.y - 30.0f * dp - total);
     if (heading && *heading) {
         const char *h = upper(heading);
@@ -388,12 +388,12 @@ int draw_home(const std::vector<HomeItem> &items, int &cursor, const Skin &sk, I
     const float cx = pos.x + size.x * 0.5f;
     for (int i = 0; i < n; ++i) {
         const HomeItem &it = items[i];
-        const float rh = it.big ? 74.0f * dp : 42.0f * dp;
+        const float rh = it.big ? 74.0f * dp : it.sub.empty() ? 42.0f * dp : 58.0f * dp;   // 23/11 : avec sous-titre, assez haut pour ne pas toucher l'entree suivante
         const bool sel = i == cursor;
         const float s = it.big ? ts * 1.55f : ts * 1.1f;
         const char *t = upper(it.label.c_str());
         const float w = tw(c, t, s);
-        const float my = y + (it.big ? rh * 0.38f : rh * 0.5f);
+        const float my = y + (it.big ? rh * 0.38f : it.sub.empty() ? rh * 0.5f : 21.0f * dp);
         const float subw = it.sub.empty() ? 0.0f : tw(c, it.sub.c_str(), ts * 0.78f);
         // image de la sauvegarde a gauche : le bloc (image + texte) est centre ; sans image, le texte est centre
         const float ih = it.img ? rh - 8.0f * dp : 0.0f, iw = ih * it.img_aspect, gapi = it.img ? 16.0f * dp : 0.0f;
