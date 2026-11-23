@@ -9,7 +9,6 @@
 // (cPlayer::subScrCheck), pas avec Ashley jouable.
 // La demande vient de l'appli (NJ_MSG_EQUIP, port/njlink.cpp) ou du Studio (« equiper <id> ») ; elle est executee sur le
 // fil du jeu, dans PADRead (port/pad.cpp), entre deux images.
-#include <atomic>
 #include <cstdio>
 
 #include "global.h"
@@ -19,7 +18,7 @@
 
 namespace {
 
-std::atomic<int> g_req{-1};   // identifiant d'objet demande, -1 = rien
+int g_req = -1;   // identifiant d'objet demande, -1 = rien
 
 // Rend nullptr si l'arme est (ou vient d'etre mise) en main, sinon la raison du refus.
 const char* equip(unsigned id)
@@ -59,12 +58,12 @@ const char* equip(unsigned id)
 
 extern "C" {
 
-void port_quick_equip_request(int item_id) { g_req.store(item_id); }
+void port_quick_equip_request(int item_id) { __atomic_store_n(&g_req, item_id, __ATOMIC_RELEASE); }
 
 // Fil du jeu, dans PADRead : execute la demande en attente.
 void port_quick_equip_run(void)
 {
-    const int id = g_req.exchange(-1);
+    const int id = __atomic_exchange_n(&g_req, -1, __ATOMIC_ACQ_REL);
     if (id < 0)
         return;
     const char* why = equip((unsigned) id);
