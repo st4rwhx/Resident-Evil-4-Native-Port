@@ -1194,6 +1194,8 @@ void menu_frame(SDL_Window *window) {
                        "The game's logic always runs at 30 per second. Above 30, the 3D scene gets in-between pictures; it only holds on a device that already keeps 30.");
                 c.options.back().warn = "Experimental: if the game slows down, go back to 30.";
                 c.options.back().warn_when = re4_not30;
+                if (nj::native::loaded())
+                    c.options.back().warn = "Native engine: the in-between pictures (60) are not available yet, the game stays at 30.";
             }
             {
                 rm::Option o;
@@ -1574,7 +1576,7 @@ void menu_frame(SDL_Window *window) {
                 opt_char.names = char_names; opt_char.values = char_values; opt_char.n = 8;
                 opt_char.hint = "Choose player character: Leon, Ashley, Ada, HUNK, Krauser (with boss moves & mutant arm), Wesker, or Luis. Applies at next room transition or new game.";
                 opt_char.change_fn = [](int v) { g_character = v; };
-                wc.options.push_back(opt_char);
+                if (!nj::native::loaded()) wc.options.push_back(opt_char);   // natif (23/11) : seules les tenues de Leon sont branchees au coeur
 
                 static const char *const lo_names[] = {N_("Automatic"), N_("Jacket"), N_("Shirt only"), N_("Vest"), N_("R.P.D.")};
                 static const int lo_values[] = {-1, 0, 1, 2, 3};
@@ -1835,6 +1837,13 @@ void title_home_frame(SDL_Window *window) {
     bool want = false;
     NjState st{};
     if (g_title_menu && !g_menu_open && nj::native::loaded() && nj::native::game_state(st) && (st.bits & (NJS_TITLE_WAIT | NJS_SCENE_LOADING))) want = true;
+    {   // iPhone (23/11) : changements d'etat de l'accueil, pour comprendre les menus qui ne repondent plus
+        static int last_want = -1, last_open = -1;
+        if (last_want != (int)want || last_open != (int)g_menu_open) {
+            last_want = (int)want; last_open = (int)g_menu_open;
+            NJ_LOG << "[Accueil] etat : titre voulu " << want << ", menu ouvert " << g_menu_open << ", bits 0x" << std::hex << st.bits << std::dec << std::endl;
+        }
+    }
     static int page = 0, cursor = 0;
     // ecran titre (PRESS START) a chaque arrivee au titre ; noir tant que le decor se prepare, fondu quand il est pret
     static bool attract = true;
@@ -1863,7 +1872,7 @@ void title_home_frame(SDL_Window *window) {
         {N_("Albert Wesker"), N_("S.T.A.R.S. captain, thrust punch, chicane & heavy firearms"), -100, 5},
         {N_("Luis Sera"), N_("Cabin defender, Red9 marksman & partner play"), -100, 6},
     };
-    static const int kNumWardrobeEntries = (int)(sizeof(kWardrobeEntries) / sizeof(kWardrobeEntries[0]));
+    const int kNumWardrobeEntries = nj::native::loaded() ? 5 : (int)(sizeof(kWardrobeEntries) / sizeof(kWardrobeEntries[0]));
     auto wardrobe_close = [&]() {
         if (g_character <= 0 && try_on != g_leon_outfit) nj::native::setting(1, g_leon_outfit);
         nj::native::setting(2, 0);
@@ -1986,7 +1995,7 @@ void title_home_frame(SDL_Window *window) {
     } else if (attract) {   // ecran titre : le decor vivant + le titre + APPUYEZ SUR START
         hdl->AddRectFilledMultiColor(ImVec2(0, 0), ImVec2(io.DisplaySize.x * 0.62f, io.DisplaySize.y), IM_COL32(8, 2, 2, 200), IM_COL32(8, 2, 2, 0), IM_COL32(8, 2, 2, 0), IM_COL32(8, 2, 2, 200));
         const float ty = io.DisplaySize.y * 0.24f;
-        logo = home_draw_logo(hdl, lx, ty, io.DisplaySize.x * 0.40f, 1.0f);
+        logo = home_draw_logo(hdl, lx, ty, io.DisplaySize.x * 0.50f, 1.0f);
         const float pulse = 0.55f + 0.45f * std::sin((float)now_t * 3.0f);
 #ifdef NJ_MOBILE
         const char *ps = TXT("Touch the screen");
@@ -2001,7 +2010,7 @@ void title_home_frame(SDL_Window *window) {
             nj::native::setting(3, -1);   // la voix « Resident Evil 4 » du jeu, comme a PRESS START
         }
     } else {
-        logo = home_draw_logo(hdl, lx, 14.0f * dp, io.DisplaySize.x * 0.22f, 1.0f);
+        logo = home_draw_logo(hdl, lx, 14.0f * dp, io.DisplaySize.x * 0.32f, 1.0f);
         std::string hint = std::string("A  ") + TXT("Select") + "      B  " + TXT("Back");
         hdl->AddText(g_serif, 16.0f * dp, ImVec2(io.DisplaySize.x - 250.0f * dp, io.DisplaySize.y - 34.0f * dp), IM_COL32(235, 225, 205, 225), hint.c_str());
         chosen = rm::draw_home(items, cursor, g_skin, ImVec2(0.0f, 0.0f), io.DisplaySize, dp, heading, true);
