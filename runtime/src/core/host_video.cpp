@@ -78,6 +78,11 @@ bool host_video_open(HostVideo &hv) {
   // tactile serait double) ; paysage seulement.
   SDL_SetHint(SDL_HINT_TOUCH_MOUSE_EVENTS, "0");
   SDL_SetHint(SDL_HINT_ORIENTATIONS, "LandscapeLeft LandscapeRight");
+#if defined(__APPLE__)
+  // iPhone (23/11) : un appui pres du bord bas lance le geste « Accueil » et envoie l appli en arriere-plan (le jeu semble planter) :
+  // la barre d accueil est estompee et il faut balayer deux fois pour quitter.
+  SDL_SetHint("SDL_IOS_HIDE_HOME_INDICATOR", "2");
+#endif
   if (SDL_Init(SDL_INIT_VIDEO | SDL_INIT_AUDIO | SDL_INIT_GAMECONTROLLER | SDL_INIT_HAPTIC) != 0) {
     NJ_ERR << "SDL_Init : " << SDL_GetError() << "\n";
     return false;
