@@ -338,46 +338,46 @@ UNITS = {
     # out-of-line function at all, only the header strings, .data and the cManager<cLight> linkonce
     # block; Tools: the full file). t_camera's t_prim.cpp has 5 functions and includes t_util.h's headers.
     "t_camera": [
-        ("t_camera/db_light.cpp", None, "tools/db_light.cpp"),
+        ("t_camera/db_light.cpp", None, "tools_lc/db_light.cpp"),
         ("t_camera/t_camera.cpp", "ToolCamera", None, {".rodata": 0x1640}),
         # tcGetFileName..tcSetBesideCamera (export/import, game camera bridge) and tcCameraMove..
         # tcDrawParametricCurve (drawing helpers): two more objects whose file names are not in the binary
         ("t_camera/t_camera_data.cpp", "tcGetFileName", None, {".rodata": 0x2090}),
         ("t_camera/t_camera_draw.cpp", "tcCameraMove", None, {".rodata": 0x2298}),
-        ("t_camera/t_prim.cpp", "TprimInitEnv2D3D", "tools/t_prim.cpp", {".rodata": 0x23A0}),
+        ("t_camera/t_prim.cpp", "TprimInitEnv2D3D", "tools_lc/t_prim.cpp", {".rodata": 0x23A0}),
         # every t_util function was dead-stripped here: header strings, old_menu/old_num/cursor_s/
         # flicker (.data), globalCamera + the flag backups (.bss) and the cManager<cLight> block remain
-        ("t_camera/t_util.cpp", 0x1C954, "tools/t_util.cpp", {".rodata": 0x2400, ".data": 0x76C, ".bss": 0x162C0}),
-        ("t_camera/tools.cpp", "_prolog", "tools/tools.cpp"),
+        ("t_camera/t_util.cpp", 0x1C954, "tools_lc/t_util.cpp", {".rodata": 0x2400, ".data": 0x76C, ".bss": 0x162C0}),
+        ("t_camera/tools.cpp", "_prolog", "tools_lc/tools.cpp"),
     ],
     "t_light": [
-        ("t_light/db_light.cpp", None, "tools/db_light.cpp"),
+        ("t_light/db_light.cpp", None, "tools_lc/db_light.cpp"),
         ("t_light/t_light.cpp", "ToolLight", None, {".rodata": 0x1640}),
         ("t_light/t_scroll.cpp", "ToolScroll", None, {".rodata": 0x174C}),
-        ("t_light/t_util.cpp", "TutilInitDefault", "tools/t_util_nomenu.cpp", {".rodata": 0x1EE0}),
-        ("t_light/tools.cpp", "_prolog", "tools/tools.cpp"),
+        ("t_light/t_util.cpp", "TutilInitDefault", "tools_lc/t_util_nomenu.cpp", {".rodata": 0x1EE0}),
+        ("t_light/tools.cpp", "_prolog", "tools_lc/tools.cpp"),
     ],
     "t_event": [
-        ("t_event/db_light.cpp", None, "tools/db_light.cpp"),
+        ("t_event/db_light.cpp", None, "tools_lc/db_light.cpp"),
         # db_sctrl.o starts with the pool of a dead-stripped function (DF magic + 1.0f, unreferenced)
-        ("t_event/db_sctrl.cpp", "SctrlInitAxisRange", "tools/db_sctrl.cpp", {".rodata": 0x1640}),
+        ("t_event/db_sctrl.cpp", "SctrlInitAxisRange", "tools_lc/db_sctrl.cpp", {".rodata": 0x1640}),
         # Tools' db_toolbase.cpp object (its linkonce base-class inlines end it), then the cFileList object;
         # the file list instance (unreferenced from its own code) is the first 0x18 of .bss after db_light
         ("t_event/db_toolbase.cpp", "MakeCol", "Tools/db_toolbase.cpp"),
-        ("t_event/db_filelist.cpp", "cFileList::init", "tools/db_filelist.cpp", {".rodata": 0x1A20, ".bss": 0xAC}),
+        ("t_event/db_filelist.cpp", "cFileList::init", "tools_lc/db_filelist.cpp", {".rodata": 0x1A20, ".bss": 0xAC}),
         ("t_event/t_event.cpp", "ToolEvent", None, {".rodata": 0x1A80, ".bss": 0xC4}),
-        ("t_event/t_util.cpp", "TutilInitDefault", "tools/t_util_menu.cpp", {".rodata": 0x2508}),
-        ("t_event/tools.cpp", "_prolog", "tools/tools.cpp"),
+        ("t_event/t_util.cpp", "TutilInitDefault", "tools_lc/t_util_menu.cpp", {".rodata": 0x2508}),
+        ("t_event/tools.cpp", "_prolog", "tools_lc/tools.cpp"),
     ],
     "t_sce": [
-        ("t_sce/db_light.cpp", None, "tools/db_light_v2.cpp"),
-        ("t_sce/db_filelist.cpp", "cFileList::init", "tools/db_filelist.cpp", {".bss": 0xAC}),
+        ("t_sce/db_light.cpp", None, "tools_lc/db_light_v2.cpp"),
+        ("t_sce/db_filelist.cpp", "cFileList::init", "tools_lc/db_filelist.cpp", {".bss": 0xAC}),
         ("t_sce/t_block.cpp", "ToolBlock", None, {".rodata": 0x16A0}),
         # the same object as Tools' t_sce_at.cpp (D:/Bio4/Prog/t_sce_at.cpp)
-        ("t_sce/t_sce_at.cpp", "ToolSceAt", "tools/t_sce_at.cpp", {".rodata": 0x1AD0}),
+        ("t_sce/t_sce_at.cpp", "ToolSceAt", "tools_lc/t_sce_at.cpp", {".rodata": 0x1AD0}),
         ("t_sce/t_sce_item.cpp", "ToolSceItem", None, {".rodata": 0x28D0}),
-        ("t_sce/t_util.cpp", "TutilInitDefault", "tools/t_util_menu.cpp", {".rodata": 0x3248}),
-        ("t_sce/tools.cpp", "_prolog", "tools/tools.cpp"),
+        ("t_sce/t_util.cpp", "TutilInitDefault", "tools_lc/t_util_menu.cpp", {".rodata": 0x3248}),
+        ("t_sce/tools.cpp", "_prolog", "tools_lc/tools.cpp"),
     ],
     # t_id: db_path.cpp, db_sctrl.cpp, t_id.cpp (toolId*/idEdit*/DbRandom + its templates and the
     # constructors keyed to ToolInterfaceDesign), the function-less t_util.cpp (its header strings at
@@ -387,18 +387,18 @@ UNITS = {
     # tools.cpp end the same way, t_esp's with ToolEmArraySet too).
     "t_id": [
         ("t_id/db_path.cpp", None),
-        ("t_id/db_sctrl.cpp", "SctrlInitAxisRange", "tools/db_sctrl.cpp", {".rodata": 0xF0}),
+        ("t_id/db_sctrl.cpp", "SctrlInitAxisRange", "tools_lc/db_sctrl.cpp", {".rodata": 0xF0}),
         ("t_id/t_id.cpp", "toolIdInit", None, {".rodata": 0x328, ".bss": 0xC}),
-        ("t_id/t_util.cpp", 0xDBA0, "tools/t_util_id.cpp", {".rodata": 0xE48, ".data": 0x298, ".bss": 0x14DE34}),
-        ("t_id/tools.cpp", "_prolog", "tools/tools.cpp"),
+        ("t_id/t_util.cpp", 0xDBA0, "tools_lc/t_util_id.cpp", {".rodata": 0xE48, ".data": 0x298, ".bss": 0x14DE34}),
+        ("t_id/tools.cpp", "_prolog", "tools_lc/tools.cpp"),
     ],
     "t_emlist": [
         ("t_emlist/t_emlist.cpp", None),
-        ("t_emlist/t_prim.cpp", "TprimInitEnv2D3D", "tools/t_prim.cpp"),
+        ("t_emlist/t_prim.cpp", "TprimInitEnv2D3D", "tools_lc/t_prim.cpp"),
         # t_util's header strings (map_obj.h/light.h/widget.h) and its .data (old_menu, the menu
         # statics) are not addressed by its code
-        ("t_emlist/t_util.cpp", "TutilInitDefault", "tools/t_util.cpp", {".rodata": 0x14E0, ".data": 0x29FC}),
-        ("t_emlist/tools.cpp", "_prolog", "tools/tools.cpp"),
+        ("t_emlist/t_util.cpp", "TutilInitDefault", "tools_lc/t_util.cpp", {".rodata": 0x14E0, ".data": 0x29FC}),
+        ("t_emlist/tools.cpp", "_prolog", "tools_lc/tools.cpp"),
     ],
     # t_movie: t_sce's build of db_light.cpp, the sound test (Snd_test_*/test_*/disp_*/aram_*: no file
     # string, snd_test.cpp by its prefix), t_movie.cpp (this module's entry object: _prolog/_epilog/
@@ -406,13 +406,13 @@ UNITS = {
     # build of t_prim.cpp, the SE attack editor (ToolSeAt/seAt*/preview_*), the sound volume editor
     # (getInfoData..ToolSndVolEdit) and t_event's build of t_util.cpp.
     "t_movie": [
-        ("t_movie/db_light.cpp", None, "tools/db_light_v2.cpp"),
+        ("t_movie/db_light.cpp", None, "tools_lc/db_light_v2.cpp"),
         ("t_movie/snd_test.cpp", "Snd_test_mode"),
         ("t_movie/t_movie.cpp", "_prolog", None, {".rodata": 0x2644}),
         ("t_movie/t_prim.cpp", "TprimInitEnv2D3D"),
         ("t_movie/t_se_at.cpp", "ToolSeAt", None, {".rodata": 0x2728}),
         ("t_movie/t_snd_vol.cpp", "getInfoData"),
-        ("t_movie/t_util.cpp", "TutilInitDefault", "tools/t_util_menu.cpp", {".rodata": 0x3510}),
+        ("t_movie/t_util.cpp", "TutilInitDefault", "tools_lc/t_util_menu.cpp", {".rodata": 0x3510}),
     ],
     # Sscrn (sub screen): ss_cap/ss_debug/ss_file/ss_item/ss_main/ss_map/ss_pzzl/ss_shop/ss_term.cpp by
     # their __FILE__ strings, alphabetical like every other module; the weapon/character model tables
@@ -445,8 +445,8 @@ UNITS = {
     # t_mv (ToolMotionViewer), the full t_prim.cpp (18 functions), t_rck.cpp, t_sce_at.cpp (the same
     # object as t_sce's), t_tplview, the full t_util.cpp (TutilGet3DPosXZ* etc.), t_vib, tools.cpp.
     "Tools": [
-        ("Tools/db_light.cpp", None, "tools/db_light_tools.cpp"),
-        ("Tools/db_mod.cpp", "dbModSetViewFlag", "tools/db_mod.cpp", {".rodata": 0x1640}),
+        ("Tools/db_light.cpp", None, "tools_lc/db_light_tools.cpp"),
+        ("Tools/db_mod.cpp", "dbModSetViewFlag", "tools_lc/db_mod.cpp", {".rodata": 0x1640}),
         ("Tools/db_toolbase.cpp", "MakeCol"),
         # t_atari.cpp's header-string group starts with atari.h's cFlag.set() message (0x2578), like the rooms'
         ("Tools/t_atari.cpp", "ToolAtari", None, {".rodata": 0x2578}),
@@ -464,7 +464,7 @@ UNITS = {
         ("Tools/t_prim.cpp", "TprimInitEnv2D3D"),
         # t_rck.cpp's header-string group starts with atari.h's cFlag.set() message (0x5000)
         ("Tools/t_rck.cpp", "ToolRctRouteCheck", None, {".rodata": 0x5000}),
-        ("Tools/t_sce_at.cpp", "ToolSceAt", "tools/t_sce_at.cpp", {".rodata": 0x53B8}),
+        ("Tools/t_sce_at.cpp", "ToolSceAt", "tools_lc/t_sce_at.cpp", {".rodata": 0x53B8}),
         ("Tools/t_tplview.cpp", "ToolTplView", None, {".rodata": 0x61B8}),
         ("Tools/t_util.cpp", "TutilInitDefault", None, {".rodata": 0x6370}),
         ("Tools/t_vib.cpp", "ToolVibEdit"),
@@ -477,8 +477,8 @@ UNITS = {
     # t_esp, starts with __builtin_new/delete like t_lightarea), t_light's build of t_util.cpp, tools.cpp
     # with the module's linkonce tail.
     "t_esp": [
-        ("t_esp/db_light.cpp", None, "tools/db_light_esp.cpp"),
-        ("t_esp/db_mod.cpp", "dbModSetViewFlag", "tools/db_mod.cpp", {".rodata": 0x1640}),
+        ("t_esp/db_light.cpp", None, "tools_lc/db_light_esp.cpp"),
+        ("t_esp/db_mod.cpp", "dbModSetViewFlag", "tools_lc/db_mod.cpp", {".rodata": 0x1640}),
         # every header-string group of this module starts with atari.h's cFlag.set() message
         ("t_esp/db_port.cpp", "GetActiveModel", None, {".rodata": 0x23D0}),
         # db_widget.o ends with its linkonce tail: the cManager<cLight> block, then the seven implicit
@@ -486,8 +486,8 @@ UNITS = {
         ("t_esp/db_widget.cpp", "DB_RECT::ChkHitRect", None, {".rodata": 0x2CA8}),
         ("t_esp/db_window.cpp", "DB_MOUSE::DB_MOUSE", None, {".rodata": 0x3410}),
         ("t_esp/t_esp.cpp", "__builtin_new", None, {".rodata": 0x35E0}),
-        ("t_esp/t_util.cpp", "TutilInitDefault", "tools/t_util_nomenu.cpp", {".rodata": 0x53B0}),
-        ("t_esp/tools.cpp", "_prolog", "tools/tools.cpp"),
+        ("t_esp/t_util.cpp", "TutilInitDefault", "tools_lc/t_util_nomenu.cpp", {".rodata": 0x53B0}),
+        ("t_esp/tools.cpp", "_prolog", "tools_lc/tools.cpp"),
     ],
 }
 
