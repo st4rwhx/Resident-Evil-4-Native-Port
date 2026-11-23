@@ -13,6 +13,10 @@
 #include "runtime/virtual_disc.h"
 #include "runtime/native/njlink_proto.h"
 #include "runtime/gfx_settings.h"
+#include "runtime/game_version.h"
+#include <fstream>
+#include <iterator>
+#include <vector>
 
 #if defined(__ANDROID__)
 #include <android/hardware_buffer.h>
@@ -54,6 +58,17 @@
 #endif
 
 namespace nj::native {
+namespace {
+// Version du disque extrait (23/11) : « debug », « USA », « Europe » ou « inconnu », d'apres l'empreinte de sys/main.dol.
+// Le coeur natif a ete decompile sur le debug ; les disques du commerce demandent des corrections (NJ_RELEASE).
+std::string disc_release(const std::string &data_dir) {
+  std::ifstream f(data_dir + "/disc1/sys/main.dol", std::ios::binary);
+  if (!f) return "inconnu";
+  std::vector<uint8_t> dol((std::istreambuf_iterator<char>(f)), std::istreambuf_iterator<char>());
+  const nj::runtime::GameVersion v = nj::runtime::detect_game_version(dol.data(), dol.size());
+  return v == nj::runtime::GameVersion::Unknown ? "inconnu" : nj::runtime::game_version_name(v);
+}
+}  // namespace
 
 #if defined(__ANDROID__) || defined(__APPLE__)
 // Copie par un dessin (15/11) : glBlitFramebuffer echouait par moments sur MuMu (GL_INVALID_OPERATION) et l'appli
@@ -334,6 +349,8 @@ bool start(const std::string &data_dir, const std::string &, std::string &error)
     setenv("NJ_LINK_FD", num, 1);
     setenv("RE4_SAVE_DIR", saves.c_str(), 1);
     setenv("NJ_TITLE_APP", nj::runtime::gfx::g_title_menu ? "1" : "0", 1);   // menu titre de Nightjar (port/arm_hooks.cpp)
+    setenv("NJ_RELEASE", disc_release(data_dir).c_str(), 1);
+    std::printf("[Natif] disque : version %s\n", disc_release(data_dir).c_str());
     setenv("NJ_DEBUG_HUD", nj::runtime::gfx::g_debug_mode ? "1" : "0", 1);   // barres et textes du debug du jeu
     setenv("NJ_COSTUME", std::to_string(nj::runtime::gfx::g_leon_outfit).c_str(), 1);   // garde-robe (18/11)
     setenv("NJ_TITLE_SCENE", nj::runtime::gfx::g_title_menu && nj::runtime::gfx::g_title_scene ? "0x100" : "0", 1);   // fond vivant : r100
@@ -621,6 +638,8 @@ bool start(const std::string &data_dir, const std::string &, std::string &error)
   setenv("NJ_LINK_INPROC", "1", 1);
   setenv("RE4_SAVE_DIR", saves.c_str(), 1);
   setenv("NJ_TITLE_APP", nj::runtime::gfx::g_title_menu ? "1" : "0", 1);
+  setenv("NJ_RELEASE", disc_release(data_dir).c_str(), 1);
+  std::printf("[Natif] disque : version %s\n", disc_release(data_dir).c_str());
   setenv("NJ_DEBUG_HUD", nj::runtime::gfx::g_debug_mode ? "1" : "0", 1);
   setenv("NJ_COSTUME", std::to_string(nj::runtime::gfx::g_leon_outfit).c_str(), 1);
   setenv("NJ_TITLE_SCENE", nj::runtime::gfx::g_title_menu && nj::runtime::gfx::g_title_scene ? "0x100" : "0", 1);
