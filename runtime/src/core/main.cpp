@@ -411,6 +411,18 @@ void pump_input(HostLoop &L) {
       char why[64];
       std::snprintf(why, sizeof why, "evenement ecran %d (%d)", int(ev.display.event), ev.display.data1);
       log_window(why);
+    } else if (ev.type == SDL_MOUSEBUTTONDOWN || ev.type == SDL_FINGERDOWN) {
+      // iPhone (23/11) : ou tombent les appuis (menus muets apres le Centre de controle) : coordonnees brutes contre fenetre
+      static int touch_logged = 0;
+      if (touch_logged < 60) {
+        ++touch_logged;
+        int ww = 0, wh = 0;
+        SDL_GetWindowSize(L.hv.window, &ww, &wh);
+        if (ev.type == SDL_MOUSEBUTTONDOWN)
+          NJ_LOG << "[Toucher] souris " << ev.button.x << "," << ev.button.y << " (tactile " << (ev.button.which == SDL_TOUCH_MOUSEID) << ") fenetre " << ww << "x" << wh << std::endl;
+        else
+          NJ_LOG << "[Toucher] doigt " << ev.tfinger.x << "," << ev.tfinger.y << " (normalise) fenetre " << ww << "x" << wh << std::endl;
+      }
     } else if (ev.type >= SDL_APP_TERMINATING && ev.type <= SDL_APP_DIDENTERFOREGROUND) {
       char why[64];
       std::snprintf(why, sizeof why, "evenement application %d", int(ev.type));
@@ -474,7 +486,7 @@ void bind_efb(HostLoop &L) {
   int dw = 0, dh = 0;
   SDL_GL_GetDrawableSize(L.hv.window, &dw, &dh);
   const int want = gfx::wanted_scale(dw, dh);
-  if (want != gfx::g_scale && dw > 0 && dh > 0) {
+  if (!g_native && want != gfx::g_scale && dw > 0 && dh > 0) {   // natif (23/11) : le coeur dessine a l echelle prise au lancement ; redimensionner l EFB ici donnait plusieurs images
     gfx::g_scale = want;
     rt::host_video_resize_efb(L.hv);
   }
@@ -1283,8 +1295,8 @@ int main(int argc, char **argv) {
           const std::string path = docs + (docs.empty() || docs.back() == '/' ? "" : "/") + n;
           uint8_t h[8] = {};
           auto im = nj::runtime::DiscImage::open(path);
-          if (!im || !im->read(0, h, sizeof h) || std::memcmp(h, "G4BE", 4) != 0) {
-            NJ_ERR << "[Natif] disque ignore (pas Resident Evil 4 GameCube USA) : " << n << std::endl;
+          if (!im || !im->read(0, h, sizeof h) || (std::memcmp(h, "G4BE", 4) != 0 && std::memcmp(h, "G4BP", 4) != 0)) {
+            NJ_ERR << "[Natif] disque ignore (pas Resident Evil 4 GameCube USA ou Europe) : " << n << std::endl;
             continue;
           }
           (h[6] == 1 ? img2 : img1) = path;
