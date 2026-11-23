@@ -50,7 +50,14 @@ Scripts, in the order they are used:
 - `port/build_rel.py`: compiles the REL modules (reads the objects of the DOL to know what is already defined).
 - `port/pc_build.sh <x86|x86_64|arm|arm64> [apk-tag]`: the full chain for an Android ABI (core, bridge, link).
 
+**Verified on a clean clone (23 November 2026, Windows, Android NDK r26d, Python 3.14, branch of this repository, default ARM32 target):**
+- `NDK=C:/android/android-ndk-r26d python port/build_game.py --jobs 8`: 371 units compiled, 0 failures.
+- `NDK=C:/android/android-ndk-r26d python port/build_rel.py --jobs 8`: 363 module objects, 110 modules ready, 0 failures (about 1.5 minutes).
+- Not reproduced from a clean clone: the link step and the APK (they need the engine libraries of section 3).
+- Do not start two builds in the same folder at once: overlapping runs gave failures with an empty error text (probably because they overwrite each other's objects).
+
 **Known limits of these scripts today:**
+
 - They were written for the maintainers' machines: several paths (`C:/re4n/...`) and the engine static libraries
   (`libnjruntime.a`, `libnj_imgui.a`, SDL2) are expected to be built beforehand, for the ABI you target.
 - You need the Android NDK r26d for the Android targets.
