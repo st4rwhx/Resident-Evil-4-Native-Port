@@ -100,8 +100,27 @@ void normalise(const char *in, char *out, int cap)
     out[i] = 0;
 }
 
+// Mods (N1, 23/11/2026) : pendant le recouvrement, un fichier de mod REMPLACE l'entree du meme chemin (disque ou dossier
+// extrait) au lieu d'en ajouter une ; un chemin inconnu du disque est ajoute.
+bool g_overlay = false;
+int g_ovl_replaced = 0, g_ovl_added = 0;
+
 void add_file(const char *host, const char *rel, u32 size)
 {
+    if (g_overlay) {
+        char key[MAX_PATH_LEN];
+        normalise(rel, key, MAX_PATH_LEN);
+        for (int i = 0; i < g_count; ++i) {
+            if (!std::strcmp(g_files[i].disc, key)) {
+                std::snprintf(g_files[i].host, sizeof(g_files[i].host), "%s", host ? host : "");
+                g_files[i].offset = 0;
+                g_files[i].size = size;
+                ++g_ovl_replaced;
+                return;
+            }
+        }
+        ++g_ovl_added;
+    }
     if (g_count >= MAX_FILES)
         return;
     Entry &e = g_files[g_count];
@@ -321,6 +340,46 @@ void scan(const char *dir, const char *rel)
 #endif
 
 namespace {
+// Mods (N1) : <dossier de stockage>/mods/mods.txt (ou NJ_MODS_DIR), lignes « 1 id » (active) ou « 0 id », la premiere ligne
+// est la plus prioritaire (meme ordre que le gestionnaire de l'appli). On applique du moins prioritaire au plus prioritaire ;
+// les fichiers sont dans <id>/files/<chemin du disque>. Formats : ceux du GameCube (les textures et formats PC viennent avec N2-N4).
+void apply_mods()
+{
+    char dir[512];
+    if (const char *b = std::getenv("NJ_MODS_DIR"); b && *b)
+        std::snprintf(dir, sizeof(dir), "%s", b);
+    else if (const char *s = std::getenv("NJ_STORAGE_DIR"); s && *s)
+        std::snprintf(dir, sizeof(dir), "%s/mods", s);
+    else
+        return;
+    char list[560];
+    std::snprintf(list, sizeof(list), "%s/mods.txt", dir);
+    FILE *f = std::fopen(list, "r");
+    if (!f)
+        return;
+    static char ids[64][96];
+    int n = 0;
+    char line[256];
+    while (n < 64 && std::fgets(line, sizeof(line), f)) {
+        int len = (int)std::strlen(line);
+        while (len > 0 && (line[len - 1] == '\n' || line[len - 1] == '\r' || line[len - 1] == ' '))
+            line[--len] = 0;
+        if (len > 2 && line[0] == '1' && line[1] == ' ' && !std::strstr(line + 2, "..") && !std::strchr(line + 2, '/') &&
+            !std::strchr(line + 2, '\\'))
+            std::snprintf(ids[n++], sizeof(ids[0]), "%s", line + 2);
+    }
+    std::fclose(f);
+    g_overlay = true;
+    for (int i = n - 1; i >= 0; --i) {
+        char root[700];
+        std::snprintf(root, sizeof(root), "%s/%s/files", dir, ids[i]);
+        const int r0 = g_ovl_replaced, a0 = g_ovl_added;
+        scan(root, "");
+        std::printf("[MODS] %s : %d fichiers remplaces, %d ajoutes\n", ids[i], g_ovl_replaced - r0, g_ovl_added - a0);
+    }
+    g_overlay = false;
+}
+
 void ensure_index()
 {
     if (g_ready)
@@ -337,6 +396,7 @@ void ensure_index()
         if (std::getenv("RE4_DVDLIST"))
             for (int i = 0; i < g_count; ++i)
                 std::printf("[DVDLIST] %s %u\n", g_files[i].disc, (unsigned)g_files[i].size);
+        apply_mods();
         return;
     }
     char sub[512];
@@ -345,6 +405,8 @@ void ensure_index()
     if (g_count == 0)
         scan(g_root, "");
     std::printf("[PORT] DVD : %d fichiers indexes sous %s\n", g_count, g_root);
+    apply_mods();
+
 }
 } // namespace
 
