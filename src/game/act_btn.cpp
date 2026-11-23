@@ -14,6 +14,15 @@
 cActionButton ActBtn;
 
 typedef void (*ActBtnFunc)(int arg, int d);
+#if defined(RE4_PORT) && defined(__LP64__)
+// 64 bits (23/11) : les rappels (cEm*, SceAtWork*, cModel*...) recoivent leurs arguments dans des int qui portent l'adresse
+// GameCube ; passes tels quels, ils arrivaient en 0x816ce100 brut (SIGSEGV dans itemZoom au 1er objet ramasse). On les
+// decode : un rappel qui attend un int lit les 32 bits bas, inchanges (base | v).
+typedef void (*ActBtnFunc64)(void* arg, void* d);
+#define ACTBTN_CALL(f, a, d) ((ActBtnFunc64)(f))(port_ptr64((u32)(a)), port_ptr64((u32)(d)))
+#else
+#define ACTBTN_CALL(f, a, d) ((ActBtnFunc)(f))(a, d)
+#endif
 
 void cActionButton::init()
 {
@@ -64,7 +73,7 @@ void cActionButton::move()
             }
             switch (w->type) {
             case 0:
-                ((ActBtnFunc) w->func)(w->arg, w->d);
+                ACTBTN_CALL(w->func, w->arg, w->d);
                 break;
             case 1:
                 SceExec(0x12, (TaskFunc) w->func, w->arg, flag, w->slot, (void*)port_ptr64(w->d));
@@ -73,7 +82,7 @@ void cActionButton::move()
                 SceAtWork* at = (SceAtWork*)port_ptr64(w->arg);
 
                 SceAtSetExecFlg(at->no);
-                ((ActBtnFunc) w->func)(w->arg, w->d);
+                ACTBTN_CALL(w->func, w->arg, w->d);
                 if (at->x38 & 0x80) {
                     SceAtSetEnable(at->no, 0);
                 }
