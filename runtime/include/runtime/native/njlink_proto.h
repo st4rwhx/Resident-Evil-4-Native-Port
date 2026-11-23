@@ -6,7 +6,7 @@
 
 #include <stdint.h>
 
-#define NJ_LINK_VERSION 1
+#define NJ_LINK_VERSION 2
 
 enum {
     NJ_MSG_HELLO = 1,    // coeur -> appli : a = version
@@ -20,6 +20,7 @@ enum {
                          // 4 charger la sauvegarde b, 5 options du jeu
     NJ_MSG_SETTING = 22, // appli -> coeur : reglage en direct ; a = numero (1 tenue de Leon : b = -1 auto, 0 veste, 1 chemise, 2 gilet, 3 RPD)
     NJ_MSG_PAUSE = 20,   // appli -> coeur : a = 1 pause (menu Nightjar ouvert : le jeu s'arrete, son compris), 0 reprise
+    NJ_MSG_EQUIP = 23,   // appli -> coeur : equiper l'objet a = identifiant (eventail des favoris, port/quick_equip.cpp)
     NJ_MSG_CASE = 19,    // appli -> coeur : mallette au doigt ; a = 1 curseur (data : int32 i, j), 2 piece en main (data : f32 x, y) ; b = grille
 };
 
@@ -66,6 +67,10 @@ typedef struct NjState {
     float cam[12];            // pG->Cam.mat
     float fovy;               // pG->Cam.param.fovy
     NjBoard boards[2];        // 0 mallette, 1 zone verte du marchand
+    uint16_t arm_id;          // ItemMgr.armId : objet arme en main (0xFFFF = aucun)
+    uint8_t inv_n, pad2;      // nombre d'objets de la mallette courante
+    uint16_t inv_ids[48];     // identifiants d'objets en service (armes, soins...) ; l'appli en tire l'eventail
+    uint16_t inv_num[48];     // quantite / munitions de chaque objet
 } NjState;
 
 
