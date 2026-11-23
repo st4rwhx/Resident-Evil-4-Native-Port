@@ -105,6 +105,9 @@ def symboles(binaire):
     if '__mh_execute_header' in _syms:   # Mach-O : llvm-nm donne des adresses depuis 0x100000000 ; le Studio veut des decalages
         h = _syms['__mh_execute_header']
         _syms = {k: v - h for k, v in _syms.items()}
+        for k in list(_syms):   # Mach-O : un « _ » devant chaque nom C
+            if k.startswith("_") and k[1:] not in _syms:
+                _syms[k[1:]] = _syms[k]
     return _syms
 
 
@@ -148,6 +151,18 @@ def champ(nom):
     return _types[t][c]
 
 
+def hote(f, v, binaire):
+    """Valeur 32 bits du jeu (adresse GameCube ou decalage dans l'image) -> adresse de l'hote (64 bits : fenetre de 4 Go, port/ptr32.h)."""
+    if v == 0 or v >= (1 << 32):
+        return v
+    sy = symboles(binaire)
+    if 'g_port_base' not in sy:   # 32 bits : adresses identiques
+        return v
+    if v & 0x80000000:
+        return int.from_bytes(lire(f, base(f) + sy['g_port_base'], 8), 'little') | v
+    return (base(f) & ~0xFFFFFFFF) | v
+
+
 def adresse(f, expr, binaire):
     """NOM | NOM+0x10 | *NOM+0x10 (pointeur lu puis decalage) | **NOM+8+0x20 | 0x8012abcd | *pPL+cModel.pos"""
     e = expr.strip()
@@ -160,6 +175,7 @@ def adresse(f, expr, binaire):
     offs = [champ(x) if re.match(r'[A-Za-z_]', x) else int(x, 0) for x in parts[1:]]
     if re.fullmatch(r'0x[0-9a-fA-F]+|[0-9a-fA-F]{8}', head):
         a = int(head, 16)
+        a = hote(f, a, binaire)
     else:
         sy = symboles(binaire)
         if head not in sy:   # fonction C++ : nom sans signature (« MesSet » -> « MessageControl::MesSet(int, ...) »)
@@ -171,7 +187,7 @@ def adresse(f, expr, binaire):
             raise SystemExit('symbole inconnu %s (proches : %s)' % (head, cand))
         a = base(f) + sy[head]
     for i in range(deref):
-        a = int.from_bytes(lire(f, a, 4), 'little') + (offs[i] if i < len(offs) else 0)
+        a = hote(f, (int.from_bytes(lire(f, a, 4), 'little') + (offs[i] if i < len(offs) else 0)) & 0xFFFFFFFF, binaire)
     for o in offs[deref:]:
         a += o
     return a
