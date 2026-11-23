@@ -23,6 +23,10 @@
 #include <ctime>
 #include <time.h>
 
+#ifdef __APPLE__
+#include <mach/mach.h>
+#include <os/proc.h>
+#endif
 #include <dolphin.h>
 
 namespace {
@@ -200,6 +204,14 @@ extern "C" void port_vi_wait_field(void)
     if (m0 == 0) { m0 = t; r0 = g_retrace; }
     else if (t - m0 >= 5000000000ull) {
         std::printf("[CADENCE] %.2f balayages/s, %u attentes\n", (double)(g_retrace - r0) * 1e9 / (double)(t - m0), calls);
+#ifdef __APPLE__
+        {   // iPhone (23/11) : memoire du processus, pour distinguer un plantage d'un arret par le systeme (jetsam)
+            task_vm_info_data_t vi = {};
+            mach_msg_type_number_t cnt = TASK_VM_INFO_COUNT;
+            if (task_info(mach_task_self(), TASK_VM_INFO, (task_info_t) &vi, &cnt) == KERN_SUCCESS)
+                std::printf("[MEM] empreinte %llu Mo, disponible avant arret %llu Mo\n", (unsigned long long) (vi.phys_footprint >> 20), (unsigned long long) (os_proc_available_memory() >> 20));
+        }
+#endif
         m0 = t; r0 = g_retrace; calls = 0;
     }
 }
