@@ -442,6 +442,19 @@ bool ImGui_ImplSDL2_ProcessEvent(const SDL_Event* event)
                 mouse_pos.x += window_x;
                 mouse_pos.y += window_y;
             }
+#if defined(__APPLE__)
+            {   // iOS (23/11) : apres le Centre de controle SDL rapporte la fenetre en portrait (393x852) ; les coordonnees du
+                // doigt sont ramenees a CETTE taille, alors que DisplaySize est remis en paysage (voir GetWindowSizeAndFramebufferScale) :
+                // on les remet a l'echelle de DisplaySize, sinon plus aucun menu ne repond au toucher.
+                int rw = 0, rh = 0;
+                SDL_GetWindowSize(bd->Window, &rw, &rh);
+                if (rw > 0 && rh > 0 && io.DisplaySize.x > 0.0f && io.DisplaySize.y > 0.0f)
+                {
+                    mouse_pos.x *= io.DisplaySize.x / (float)rw;
+                    mouse_pos.y *= io.DisplaySize.y / (float)rh;
+                }
+            }
+#endif
             io.AddMouseSourceEvent(event->motion.which == SDL_TOUCH_MOUSEID ? ImGuiMouseSource_TouchScreen : ImGuiMouseSource_Mouse);
             io.AddMousePosEvent(mouse_pos.x, mouse_pos.y);
             return true;
@@ -1050,6 +1063,12 @@ static void ImGui_ImplSDL2_GetWindowSizeAndFramebufferScale(SDL_Window* window, 
 #endif
     else
         SDL_GL_GetDrawableSize(window, &display_w, &display_h);
+#if defined(__APPLE__)
+    // iOS (23/11) : apres un passage par le Centre de controle, SDL rapporte la fenetre en portrait (393x852) alors que la
+    // surface de dessin reste en paysage (2556x1179) : l'echelle du tampon devenait non uniforme et les textes s'etiraient.
+    // Le dessin fait foi : on remet la fenetre dans le meme sens que lui.
+    if ((w > h) != (display_w > display_h)) { const int t = w; w = h; h = t; }
+#endif
     if (out_size != nullptr)
         *out_size = ImVec2((float)w, (float)h);
     if (out_framebuffer_scale != nullptr)
