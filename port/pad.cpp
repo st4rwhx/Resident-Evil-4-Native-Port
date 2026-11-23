@@ -23,6 +23,7 @@ extern "C" void njstate_fill(NjState* out);   // port/njstate.cpp
 
 #include <dolphin.h>
 extern "C" int port_studio_pad(PADStatus* s);   // port/studio.cpp
+extern "C" void port_quick_equip_run(void);   // port/quick_equip.cpp
 extern "C" int port_menu_scene_active(void);    // port/arm_hooks.cpp : scene du menu titre de Nightjar
 
 namespace {
@@ -119,6 +120,7 @@ u32 PADRead(PADStatus *status)
         }
     }
     port_studio_pad(&status[0]);   // Nightjar Studio (port/studio.cpp) : manette imposee par une commande « pad »
+    port_quick_equip_run();   // eventail des favoris (port/quick_equip.cpp) : arme changee entre deux lectures
     // Banc d'essai : RE4_AUTOPAD=1 appuie sur Start puis sur A a intervalles reguliers, pour faire
     // avancer le jeu sans manette (utilise par les mesures sur appareil, jamais dans une diffusion).
     // RE4_PADFILE=<fichier> : un parcours scripte, une ligne par appui :

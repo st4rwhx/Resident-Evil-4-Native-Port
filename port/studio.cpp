@@ -31,6 +31,7 @@
 #endif
 
 // Sites de conversions flottant -> entier hors intervalle (version PORT_UBSAN_FLOAT=1), voir plus bas.
+extern "C" void port_quick_equip_request(int item_id);   // port/quick_equip.cpp
 extern "C" int port_guard_page(unsigned long a);
 extern "C" int port_guard_page2(unsigned long a, int lecture);
 extern "C" unsigned long port_guard_hit(void);
@@ -278,6 +279,11 @@ void handle(char* l)
             g_pad_buttons = (u16) b; g_pad_sx = sx; g_pad_sy = sy; g_pad_cx = cx; g_pad_cy = cy; g_pad_left = n;
             send_line("{\"ok\":\"pad\"}");
         } else send_line("{\"erreur\":\"pad <boutons hex> <sx> <sy> <cx> <cy> <images>\"}");
+        return;
+    }
+    if (!std::strncmp(l, "equiper ", 8)) {   // equiper <id objet> : change l'arme comme l'eventail de l'appli (port/quick_equip.cpp)
+        port_quick_equip_request((int) std::strtol(l + 8, nullptr, 0));
+        send_line("{\"equiper\":\"demande\"}");
         return;
     }
     if (!std::strncmp(l, "salle ", 6)) {   // salle <chapitre> <salle hex> [point] : comme AREA JUMP (room_jmp.cpp)

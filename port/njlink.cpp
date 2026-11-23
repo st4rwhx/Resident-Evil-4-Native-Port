@@ -39,6 +39,7 @@
 
 extern float g_nj_accel;   // port/studio.cpp : acceleration « Wiimote » en g (commandes Wii, lue par port_accel)
 
+extern "C" void port_quick_equip_request(int item_id);   // port/quick_equip.cpp
 namespace {
 
 int g_fd = -1;
@@ -182,6 +183,9 @@ void poll_host()
             break;
         case NJ_MSG_CASE:
             njstate_case((int) m.a, (int) m.b, m.data);
+            break;
+        case NJ_MSG_EQUIP:
+            port_quick_equip_request((int) m.a);
             break;
         case NJ_MSG_PAUSE:
             g_app_pause = m.a != 0;

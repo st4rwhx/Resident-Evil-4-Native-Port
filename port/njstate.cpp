@@ -36,6 +36,7 @@ extern "C" volatile int g_port_thumb_ok = 0;   // vraie partie a l'ecran : port/
 #include "sofdec.h"
 #include "cinesco.h"
 #include "title.h"
+#include "item.h"
 
 #include "njlink.h"
 extern "C" void OSReport(const char* fmt, ...);
@@ -318,6 +319,18 @@ extern "C" void njstate_fill(NjState* out)
     if (s.mode == M_SUBSCREEN) {
         s.cursor = (int8_t) SubScreenWk.x265;
         s.cursor_count = 5;
+    }
+    // mallette courante : objets en service, pour l'eventail des favoris de l'appli (23/11)
+    s.arm_id = ((ItemWork*) ItemMgr.pArm) ? ItemMgr.armId : 0xFFFF;
+    if ((ItemWork*) ItemMgr.pItems) {
+        for (int i = 0; i < ItemMgr.nItems && s.inv_n < 48; ++i) {
+            const ItemWork* w = &((ItemWork*) ItemMgr.pItems)[i];
+            if ((w->flags & 1) && w->type == ItemMgr.type) {
+                s.inv_ids[s.inv_n] = w->id;
+                s.inv_num[s.inv_n] = w->num;
+                ++s.inv_n;
+            }
+        }
     }
     *out = s;
 }
