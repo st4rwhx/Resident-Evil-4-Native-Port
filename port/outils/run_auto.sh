@@ -7,7 +7,7 @@
 export MSYS_NO_PATHCONV=1
 M="$(dirname "$0")"; A="/c/Android/platform-tools/adb "; TAG=${1:?}; T1=${2:-90}; T2=${3:-200}; STEP=${4:-10}
 F=/sdcard/Android/data/org.nightjar.natif/files
-WANT=8282fab82924588e
+WANT=${WANT:-8282fab82924588e}   # 23/11 : le dev_env.txt du S5 (fa23) est minimal (NJ_BOOTDIRECT) : WANT=<16 hex> pour son empreinte
 # batterie : jamais d'essai sous 40 % (le S5 s'eteint sinon) ; MIN_BAT=<n> pour changer le seuil
 LVL=$($A shell "dumpsys battery | grep level" | tr -dc '0-9')
 if [ -z "$LVL" ] || [ "$LVL" -lt "${MIN_BAT:-40}" ]; then echo "ARRET : batterie a ${LVL:-?} % (minimum ${MIN_BAT:-40})"; exit 1; fi
