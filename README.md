@@ -2,11 +2,12 @@
 
 ![Nightjar — Resident Evil 4 Native Port](images/banner.jpg)
 
-# Nightjar — Resident Evil 4 Native Source Port
-### Byte-Matching Decompilation, Standalone Engine Runtime & Multiplatform Port (GameCube)
+# Nightjar: Resident Evil 4 (GameCube) native port for iPhone, Android and PC
+### Source port built on the game's decompilation. No emulator, no JIT. Bring your own disc.
 
 [![License: CC0-1.0](https://img.shields.io/badge/License-CC0_1.0-lightgrey.svg)](https://creativecommons.org/publicdomain/zero/1.0/)
-[![Discord](https://img.shields.io/discord/128500000000000000?color=7289da&label=Discord&logo=discord&logoColor=white)](https://discord.gg/AXAzExECSv)
+[![Discord](https://img.shields.io/badge/Discord-join-7289da?logo=discord&logoColor=white)](https://discord.gg/AXAzExECSv)
+[![Status](https://img.shields.io/badge/status-in%20development-orange.svg)](#-project-status-read-this-first)
 [![Platforms: Windows | Linux | Android | iOS](https://img.shields.io/badge/Platforms-Windows%20%7C%20Linux%20%7C%20Android%20%7C%20iOS-blue.svg)]()
 [![Architecture: ARM32 | ARM64 | x86 | x86_64](https://img.shields.io/badge/Arch-ARM32%20%7C%20ARM64%20%7C%20x86%20%7C%20x86__64-orange.svg)]()
 [![Graphics: GLES 3.0 | OpenGL 3.3 | Metal](https://img.shields.io/badge/Graphics-GLES%203.0%20%7C%20OpenGL%203.3%20%7C%20Metal-green.svg)]()
@@ -19,15 +20,7 @@
 
 <br>
 
-> [!TIP]
-> ### 💬 Join the Official Nightjar Community on Discord
-> **The active home of Nightjar development, beta testing, and community creation:**
-> - 🚀 **Pre-Compiled Builds & Betas**: Direct access to Android APKs (ARM32 / ARM64 / x86), PC Windows/Linux, and iOS IPAs.
-> - 🐛 **Crash Reports & Live Triage**: Room-by-room bug investigation powered by in-game `F10 > Report` diagnostics.
-> - 🕹️ **Custom Touch Layouts & Gamepads**: Download and share optimized virtual HUDs and controller mapping profiles.
-> - 🎨 **Community Modding & HD Textures**: Install and share standalone C++ mods (`.njmod`) and high-resolution texture packs.
-> 
-> ### **[👉 Click Here to Join the Nightjar Discord Server (discord.gg/AXAzExECSv) 👈](https://discord.gg/AXAzExECSv)**
+> **Download:** [Releases](../../releases) · **Status:** see [Project Status](#-project-status-read-this-first) · **Help / crash reports / mods:** [Discord](https://discord.gg/AXAzExECSv)
 
 <br>
 

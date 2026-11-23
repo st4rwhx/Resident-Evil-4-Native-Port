@@ -1,0 +1,8 @@
+title: "Nightjar: Resident Evil 4 native port for iPhone, Android and PC"
+description: "Resident Evil 4 (GameCube) running natively on iPhone, iPad, Android and PC. A source port built on the game's decompilation: no emulator, no JIT. Bring your own disc."
+theme: jekyll-theme-minimal
+lang: en
+exclude:
+  - research
+  - unit-notes.md
+  - matching.md
