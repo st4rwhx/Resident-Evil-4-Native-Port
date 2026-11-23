@@ -59,7 +59,7 @@ bool extract_disc(const std::string &source, const std::string &dest, int disc_n
   if (!img) { error = "disque illisible"; return false; }
   uint8_t boot[0x440];
   if (!img->read(0, boot, sizeof boot)) { error = "en-tete illisible"; return false; }
-  if (std::string(reinterpret_cast<char *>(boot), 4) != "G4BE") { error = "ce n'est pas Resident Evil 4 (GameCube, USA)"; return false; }
+  if (std::string(reinterpret_cast<char *>(boot), 4) != "G4BE" && std::string(reinterpret_cast<char *>(boot), 4) != "G4BP") { error = "ce n'est pas Resident Evil 4 (GameCube, USA ou Europe)"; return false; }
   const fs::path root = fs::u8path(dest) / ("disc" + std::to_string(disc_number));
   const fs::path sys = root / "sys", files = root / "files";
   const uint64_t dol_off = be32(boot + 0x420), fst_off = be32(boot + 0x424), fst_size = be32(boot + 0x428);
@@ -91,7 +91,7 @@ bool extract_disc(const std::string &source, const std::string &dest, int disc_n
   });
   if (!ok) return false;
   // Drapeau de fin : ecrit en dernier, une extraction interrompue est donc refaite.
-  std::ofstream(root / "ready.properties") << "format=1\nid=G4BE08\ndisc=" << disc_number << "\nreferences=" << total << "\n";
+  std::ofstream(root / "ready.properties") << "format=1\nid=" << std::string(reinterpret_cast<char *>(boot), 6) << "\ndisc=" << disc_number << "\nreferences=" << total << "\n";
   return true;
 }
 
