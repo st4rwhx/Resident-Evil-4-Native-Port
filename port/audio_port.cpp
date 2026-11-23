@@ -51,6 +51,7 @@ const int kRing = 16;                    // tampons d'avance (80 ms)
 short g_ring[kRing][kFrames * 2];        // L, R entrelaces
 std::atomic<unsigned> g_ring_w{0}, g_ring_r{0};
 std::atomic<unsigned> g_ai_ticks{0};     // tampons consommes par la sortie, pas encore livres au jeu
+std::atomic<unsigned> g_underruns{0};    // tampons de silence servis faute de son pret (diagnostic)
 short g_silence[kFrames * 2];
 
 #ifdef __APPLE__
@@ -166,8 +167,8 @@ void push_current_buffer()
             peak = a;
     }
     if (++frames >= 2000) {
-        std::printf("[AUDIO] 10 s : pic %d, voix AX %u (acquises %u/%u, lancees %u), pilote images %u req %u, images mixees %u, retard sortie %u\n", peak, (unsigned) __AXGetNumVoices(), (unsigned) port_ax_acq_ok, (unsigned) port_ax_acq_calls, (unsigned) port_ax_state_on, (unsigned) Snd_ctrl_work[0], (unsigned) Snd_ctrl_work[2], g_mixed - mixed_seen,
-                    g_ring_w.load() - g_ring_r.load());
+        std::printf("[AUDIO] 10 s : pic %d, voix AX %u (acquises %u/%u, lancees %u), pilote images %u req %u, images mixees %u, retard sortie %u, sous-alimentation %u\n", peak, (unsigned) __AXGetNumVoices(), (unsigned) port_ax_acq_ok, (unsigned) port_ax_acq_calls, (unsigned) port_ax_state_on, (unsigned) Snd_ctrl_work[0], (unsigned) Snd_ctrl_work[2], g_mixed - mixed_seen,
+                    g_ring_w.load() - g_ring_r.load(), g_underruns.exchange(0));
         mixed_seen = g_mixed;
         port_snd_str_debug();
         port_snd_flags_debug();
@@ -192,8 +193,15 @@ void port_audio_deliver(void)
     unsigned n = g_ai_ticks.exchange(0, std::memory_order_acq_rel);
     if (n == 0)
         return;
-    if (n > 4)
-        n = 4;                                     // le jeu a pris du retard : ne pas rattraper en rafale
+    // iOS (23/11) : le moteur tire 1024 images d'un coup (6,4 tampons de 5 ms) ; le plafond de 4 jetait 2 a 3 tampons sur 6 :
+    // un tiers de silence, d'ou le son « horrible ». Sous Android la sortie rend les tampons un par un.
+#ifdef __APPLE__
+    const unsigned kMaxTicks = 16;
+#else
+    const unsigned kMaxTicks = 4;
+#endif
+    if (n > kMaxTicks)
+        n = kMaxTicks;                                    // le jeu a pris du retard : ne pas rattraper en rafale
     g_delivering = true;
     for (unsigned k = 0; k < n; ++k) {
         push_current_buffer();
@@ -303,6 +311,8 @@ extern "C" int nj_core_audio_pull(short* out, int frames)
     while (done < frames) {
         const unsigned r = g_ring_r.load(std::memory_order_relaxed);
         const bool have = r != g_ring_w.load(std::memory_order_acquire);
+        if (!have && pos == 0)
+            g_underruns.fetch_add(1, std::memory_order_relaxed);
         const short* src = have ? g_ring[r % kRing] : g_silence;
         const int n = (frames - done) < (kFrames - pos) ? (frames - done) : (kFrames - pos);
         std::memcpy(out + 2 * done, src + 2 * pos, (size_t) n * 2 * sizeof(short));
