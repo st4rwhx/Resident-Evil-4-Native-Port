@@ -1732,6 +1732,7 @@ std::string home_place(int room) {
 // jeu (255, 215, 165). Repli : premiere TPL 480x117 du fichier.
 GLuint s_logo_tex = 0;
 bool s_logo_tried = false;
+int s_logo_w = 480, s_logo_h = 117;   // taille du logo compose (le « 4 » s'ajoute a droite du texte)
 GLuint home_logo() {
     if (s_logo_tried) return s_logo_tex;
     s_logo_tried = true;
@@ -1772,6 +1773,62 @@ GLuint home_logo() {
                     const unsigned a = b[p], i = b[p + 1];
                     d[0] = (unsigned char)(i * 255 / 255); d[1] = (unsigned char)(i * 215 / 255); d[2] = (unsigned char)(i * 165 / 255); d[3] = (unsigned char)a;
                 }
+    // « 4 » : texture n° 44 de title.dat (318x537, C8, palette RGB5A3 ; blanc, la forme est dans l'alpha), a droite du texte
+    // et plus haut que lui ; meme teinte (255, 215, 165). Repli : le texte seul.
+    int cw = w, ch = h;
+    std::vector<unsigned char> cv;
+    {
+        size_t f = 0;
+        for (size_t q = 0; q + 64 < b.size(); q += 32) {
+            if (be32(q) != 0x0020AF30u) continue;
+            const size_t ih2 = q + be32(q + 12);
+            if ((be32(ih2) >> 16) == 537 && (be32(ih2) & 0xFFFF) == 318 && be32(ih2 + 4) == 9) { f = q; break; }
+        }
+        const int fw = 318, fh = 537;
+        if (f && be32(f + 16)) {
+            const size_t ih2 = f + be32(f + 12), d2 = f + be32(ih2 + 8);
+            const size_t ph = f + be32(f + 16), pd = f + be32(ph + 8);
+            if (d2 + (size_t)fw * fh <= b.size() && pd + 512 <= b.size()) {
+                unsigned char alpha[256];
+                for (int i = 0; i < 256; ++i) {
+                    const unsigned v = (unsigned)b[pd + 2 * i] << 8 | b[pd + 2 * i + 1];
+                    alpha[i] = (v & 0x8000) ? 255 : (unsigned char)(((v >> 12) & 7) * 255 / 7);
+                }
+                std::vector<unsigned char> fa((size_t)fw * fh, 0);
+                size_t pp = d2;
+                for (int by = 0; by < fh; by += 4)
+                    for (int bx = 0; bx < fw; bx += 8)
+                        for (int y = 0; y < 4; ++y)
+                            for (int x = 0; x < 8; ++x, ++pp)   // tuiles 8x4, un octet (indice de palette) par point
+                                if (bx + x < fw && by + y < fh) fa[(size_t)(by + y) * fw + bx + x] = alpha[b[pp]];
+                const int th = 246, tw = fw * th / fh, ov = -6;   // 246 de haut (le texte en a 117), 6 points d espace avant le « 4 »
+                cw = w + tw - ov; ch = th;
+                cv.assign((size_t)cw * ch * 4, 0);
+                for (size_t i = 0; i < cv.size(); i += 4) { cv[i] = 255; cv[i + 1] = 215; cv[i + 2] = 165; }
+                const int ty = (ch - h) / 2;
+                for (int y = 0; y < h; ++y) std::memcpy(&cv[((size_t)(y + ty) * cw) * 4], &px[(size_t)y * w * 4], (size_t)w * 4);
+                for (int y = 0; y < th; ++y)
+                    for (int x = 0; x < tw; ++x) {
+                        const int x0 = x * fw / tw, x1 = std::max(x0 + 1, (x + 1) * fw / tw);
+                        const int y0 = y * fh / th, y1 = std::max(y0 + 1, (y + 1) * fh / th);
+                        unsigned sum = 0, cnt = 0;
+                        for (int yy = y0; yy < y1 && yy < fh; ++yy)
+                            for (int xx = x0; xx < x1 && xx < fw; ++xx) { sum += fa[(size_t)yy * fw + xx]; ++cnt; }
+                        const float a = cnt ? (float)sum / (float)cnt / 255.0f : 0.0f;
+                        unsigned char *d = &cv[((size_t)y * cw + (w - ov + x)) * 4];
+                        const float ta = d[3] / 255.0f, oa = a + ta * (1.0f - a);
+                        if (oa <= 0.0f) continue;
+                        const float tr = d[0], tg = d[1], tb = d[2];
+                        d[0] = (unsigned char)((255.0f * a + tr * ta * (1.0f - a)) / oa);
+                        d[1] = (unsigned char)((215.0f * a + tg * ta * (1.0f - a)) / oa);
+                        d[2] = (unsigned char)((165.0f * a + tb * ta * (1.0f - a)) / oa);
+                        d[3] = (unsigned char)(oa * 255.0f);
+                    }
+            }
+        }
+    }
+    if (cv.empty()) cv = px;
+    s_logo_w = cw; s_logo_h = ch;
     glGenTextures(1, &s_logo_tex);
     glBindTexture(GL_TEXTURE_2D, s_logo_tex);
     glPixelStorei(GL_UNPACK_ALIGNMENT, 1);
@@ -1779,7 +1836,7 @@ GLuint home_logo() {
     glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_LINEAR);
     glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_S, GL_CLAMP_TO_EDGE);
     glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_T, GL_CLAMP_TO_EDGE);
-    glTexImage2D(GL_TEXTURE_2D, 0, GL_RGBA, w, h, 0, GL_RGBA, GL_UNSIGNED_BYTE, px.data());
+    glTexImage2D(GL_TEXTURE_2D, 0, GL_RGBA, cw, ch, 0, GL_RGBA, GL_UNSIGNED_BYTE, cv.data());
     return s_logo_tex;
 }
 // Logo + bandeau a un endroit : renvoie la boite du logo (pour le bandeau, dessine apres le rendu ImGui).
@@ -1787,7 +1844,9 @@ struct LogoPlace { float cx = 0, bottom = 0, w = 0; bool on = false; };
 LogoPlace home_draw_logo(ImDrawList *dl, float x, float y, float w, float alpha) {
     LogoPlace lp;
     const GLuint t = home_logo();
-    const float h = w * 117.0f / 480.0f;
+    w *= (float)s_logo_w / 480.0f;   // le « 4 » s'ajoute a droite : le texte garde sa taille
+    const float h = w * (float)s_logo_h / (float)s_logo_w;
+
     if (t) dl->AddImage((ImTextureID)(intptr_t)t, ImVec2(x, y), ImVec2(x + w, y + h), ImVec2(0, 0), ImVec2(1, 1), IM_COL32(255, 255, 255, (int)(alpha * 255.0f)));
     lp.cx = x + w * 0.5f; lp.bottom = y + h; lp.w = w; lp.on = t != 0;
     return lp;
