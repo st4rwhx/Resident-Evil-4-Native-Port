@@ -39,9 +39,9 @@
 
 ---
 
-**Nightjar** is a complete, 100% native source port, byte-matching decompilation, and standalone C++ engine runtime for **Resident Evil 4 (Nintendo GameCube, G4BE08 / G4BP08)** targeting modern mobile, desktop, and embedded operating systems: **Android**, **iOS**, **Windows**, and **Linux**.
+**Nightjar** is a native source port and standalone C++ engine runtime for **Resident Evil 4 (Nintendo GameCube, G4BE08 / G4BP08)**, built on a complete decompilation of the game, targeting **Android**, **iOS**, **Windows**, and **Linux**. See the status table below for what works today on each platform.
 
-**There is no emulator. There is zero JIT overhead.** The original GameCube PowerPC machine code has been decompiled, matched byte-for-byte against the original compiler output, and recompiled into native machine instructions (AArch64, ARMv7-A, x86_64, x86) executing directly on host hardware. GameCube hardware subsystems (GX graphics, AX audio DSP, DVD, OS, Pad) are translated directly into modern platform APIs (OpenGL ES 3.0 / Apple Metal / OpenSL ES / AudioUnit / SDL2).
+**There is no emulator and no JIT.** The game code was decompiled from the GameCube PowerPC binary (a shared effort, see Credits) and is recompiled into native machine instructions (AArch64, ARMv7-A, x86_64, x86) executing directly on the host. GameCube hardware subsystems (GX graphics, AX audio DSP, DVD, OS, Pad) are re-implemented on top of modern platform APIs (OpenGL ES 3.0 / Metal / OpenSL ES / AudioUnit / SDL2).
 
 ---
 
@@ -49,7 +49,7 @@
 > ### Bring Your Own Game (BYOG) Policy
 > This repository contains **NO copyrighted game assets, audio tracks, FMV cutscenes, textures, 3D models, or proprietary game binaries**. 
 > 
-> To play the game, users must supply their own legally dumped GameCube retail disc image (`.iso`, `.gcm`, or `.rvz`). The integrated Nightjar launcher verifies disc hashes against the Redump database (G4BE08 / G4BP08) and extracts the required data locally on your device.
+> To play the game, users must supply their own legally dumped GameCube retail disc image (`.iso`, `.gcm`, or `.rvz`). The integrated Nightjar launcher identifies your disc by the SHA-1 of its main.dol (Debug prototype, USA, Europe) and extracts the required data locally on your device.
 
 ---
 
@@ -223,7 +223,7 @@ To demonstrate real-world performance, stability, and zero-emulation execution, 
 | **Execution Model** | CPU JIT translation / Interpreter overhead | **100% Bare-Metal Native Machine Code** |
 | **Graphics Pipeline** | Full GPU state emulation & shader compilation stutters | **Direct GX $\rightarrow$ GLES 3.0 / Metal translation** |
 | **Frametime** | Variable 33–58 ms depending on room load | **Halved to 16 ms in daytime village, 36 ms at night** |
-| **Minimum Hardware** | Modern high-end multi-core CPU & dedicated GPU | **Runs at 30 FPS on a 2014 Galaxy S5 (ARM32)** |
+| **Minimum Hardware** | Modern high-end multi-core CPU and dedicated GPU | **Developed and profiled on a 2014 Galaxy S5 (ARM32); 30 FPS is the target, measured scene by scene** |
 | **Thermal Budget** | High CPU/GPU drain, rapid thermal throttling | **Extremely lightweight (~16 Mcycles/frame, console parity)** |
 | **Door Transitions** | Frequent 3–4 second freezes between rooms | **0-second instant room transitions** |
 | **Input System** | Generic touch overlay mapping | **Context-aware adaptive HUD + Gamepad Force Feedback** |
@@ -238,8 +238,8 @@ All versions follow the strict **Bring Your Own Game (BYOG)** policy under the *
 
 | Version | Release Date | Platforms | Key Highlights & Milestones |
 |---|---|---|---|
-| [**Nightly (Latest)**](releases/tag/nightly) | November 20, 2026 | Windows, Android, iOS | **100% Pure Native C++ Decompilation Rewrite**: Live in-game Wardrobe & full playable character roster (Leon 5 outfits, Ashley, Ada, HUNK, Krauser playable mod with boss moves & mutant arm, Wesker, Luis), rebuilt touch HUD (0.1.7+), procedural icons. |
-| [**v0.1.9**](tree/v0.1.9) | October 29, 2026 | iOS (Metal), PC, Android | **Apple iOS & 64-bit Core**: First native iOS `.ipa` running at 30 FPS via Metal / CAEAGLLayer bridge, floating virtual analog stick, extended settings menu. |
+| [**Nightly (Latest)**](releases/tag/nightly) | November 20, 2026 | Windows, Android (iOS build outdated, see status) | **100% Pure Native C++ Decompilation Rewrite**: Live in-game Wardrobe & full playable character roster (Leon 5 outfits, Ashley, Ada, HUNK, Krauser playable mod with boss moves & mutant arm, Wesker, Luis), rebuilt touch HUD (0.1.7+), procedural icons. |
+| [**v0.1.9**](tree/v0.1.9) | October 29, 2026 | iOS (Metal), PC, Android | **Apple iOS & 64-bit Core**: First iOS `.ipa` (about 26 FPS on an iPhone 15, 0.1.x engine) via the CAEAGLLayer bridge, floating virtual analog stick, extended settings menu. |
 | [**v0.1.8**](tree/v0.1.8) | October 22, 2026 | PC, Android (64/32/x86) | **Unified Multi-Region & RVZ**: Automated detection of USA (`G4BE08`) and Europe (`G4BP08`), direct reading of compressed `.rvz` archives, 100% offline startup. |
 | [**v0.1.7**](tree/v0.1.7) | October 21, 2026 | PC, Android (64/32/x86) | **Major Overhaul**: 0-second door transitions, 2x frametime reduction (16 ms in village), rebuilt adaptive touch HUD with real-time weapon preview, `.njmod` mod manager. |
 | [**v0.1.6**](tree/v0.1.6) | October 16, 2026 | PC, Android (64/32-bit) | **Legacy 32-bit ARM**: Dedicated `armeabi-v7a` support for older devices (2014 Galaxy S5), memory footprint reduced to ~16 Mcycles/frame console budget. |
@@ -255,11 +255,11 @@ All versions follow the strict **Bring Your Own Game (BYOG)** policy under the *
 
 | Platform | Architecture | Status | Graphics Backend | Audio Backend | Input Methods |
 |---|---|---|---|---|---|
-| **Android** | `arm64-v8a` (64-bit ARM) | Playable (Village to Castle) | OpenGL ES 3.0 / Vulkan | OpenSL ES / AAudio | Dynamic Touch HUD, Bluetooth Gamepads |
-| **Android** | `armeabi-v7a` (32-bit ARM) | 30 FPS on Galaxy S5 | OpenGL ES 3.0 | OpenSL ES | Dynamic Touch HUD, USB/OTG Gamepads |
-| **iOS** | `arm64` (iOS 14.0+) | Playable 30 FPS (`.ipa`) | CAEAGLLayer / Metal bridge | AudioUnit | Adaptive Multi-Touch Overlay, MFi Controllers |
-| **Windows** | `x86_64` (64-bit), `x86` (32-bit) | Playable (Full game) | OpenGL 3.3 / GLES 3.0 | SDL2 / WASAPI | Keyboard & Mouse (Free Aim), XInput / DirectInput |
-| **Linux** | `x86_64` (64-bit) | Playable (Full game) | OpenGL 3.3 / SDL2 | SDL2 / PulseAudio / ALSA | Gamepads, Keyboard & Mouse |
+| **Android** | `arm64-v8a` (64-bit ARM) | Testing (native core, USA/Debug data) | OpenGL ES 3.0 | OpenSL ES / AAudio | Dynamic Touch HUD, Bluetooth Gamepads |
+| **Android** | `armeabi-v7a` (32-bit ARM) | Reference device: Galaxy S5 | OpenGL ES 3.0 | OpenSL ES | Dynamic Touch HUD, USB/OTG Gamepads |
+| **iOS** | `arm64` (iOS 16+) | **Work in progress**: boots, loads rooms and plays sound; display being fixed. Sideload only | OpenGL ES (EAGL) | AudioUnit | Touch overlay |
+| **Windows** | `x86_64` / `x86` | Playable | OpenGL 3.3 / GLES 3.0 | SDL2 / WASAPI | Keyboard and Mouse (Free Aim), XInput / DirectInput |
+| **Linux** | `x86_64` | Builds from the same sources, not yet tested | OpenGL 3.3 / SDL2 | SDL2 | Gamepads, Keyboard and Mouse |
 
 ---
 
@@ -284,9 +284,9 @@ Resident-Evil-4-Native-Port/
 
 ### Technical Pillars
 
-1. **Byte-Matching Decompilation (`src/`)**:
-   - **992 Translation Units**: 673 units in `main.dol` and 319 units across 110 dynamically loaded REL overlays match byte-for-byte against the original compiler output (GCC 2.95.3 / SN Systems ProDG & CodeWarrior).
-   - **10,383 Debug Symbols**: Recovered directly from the unstripped GameCube Debug Prototype (November 25, 2004) via custom symbol recovery pipelines.
+1. **Decompilation (`src/`)** (shared work, see Credits):
+   - **992 translation units** (the complete matching, by adonis-singh): 673 units in `main.dol` and 319 units across 110 dynamically loaded REL overlays match byte-for-byte against the original compiler output (GCC 2.95.3 / SN Systems ProDG & CodeWarrior).
+   - **10,383 debug symbols** (st4rwhx, September 2026, before the complete matching existed): recovered directly from the unstripped GameCube Debug Prototype (November 25, 2004) via custom symbol recovery pipelines.
    - **Cross-Architectural Reference**: Cross-referenced against the PlayStation 2 Review Debug ELF (`.mdebug` section with 12,658 procedures and 701,913 local symbols) and Wii Edition call graphs.
    - **Strict Verification**: Every translation unit is compiled and verified against original disc binaries using `decomp-toolkit` and `objdiff`.
 
@@ -299,6 +299,23 @@ Resident-Evil-4-Native-Port/
    - Replaces the GameCube Macronix DSP with an asynchronous, multi-threaded native software mixer.
    - High-performance decoding of GameCube 4-bit ADPCM audio streams directly in C++.
    - Full support for original stereo separation and Dolby Pro Logic II surround sound downmixing.
+
+---
+
+## 🧭 Project Status (read this first)
+
+Nightjar is under heavy development. What is verified today, and what is not:
+
+| Area | State |
+|---|---|
+| Debug prototype disc (G4BE08, Nov 2004) | The reference: code and data match |
+| USA retail disc | Runs the same native code with retail data, experimental |
+| Europe retail disc | Accepted by the launcher; native core support just added, **untested** |
+| Windows, Android | The most tested platforms |
+| iOS | Work in progress: the app starts, extracts the disc, loads rooms and plays sound; getting the picture on screen is the current task. The IPA attached to the nightly release is **outdated**; a new one will replace it once it works |
+| Mods | `.njmod` manager exists; installing 2007 PC / 2014 UHD mods in the native core is being built (see FAQ) |
+
+**About the history.** The development of this project took place between September and November 2026. For publication, the commit history of this repository was rebuilt as a single clean line, so the commit dates shown here do not reflect when the work was actually done. The release dates in the version table are the real ones.
 
 ---
 
@@ -344,13 +361,13 @@ python3 configure.py && ninja
 <details>
 <summary><b>Is Nightjar an emulator?</b></summary>
 <br>
-No. An emulator runs a virtual PowerPC CPU and simulates GameCube registers and memory mapping at runtime. Nightjar is a native C++ port: the original code was reconstructed via byte-matching decompilation and compiles directly to native AArch64 (ARM64), ARMv7-A (ARM32), and x86_64 machine instructions. Hardware calls (GX, AX, DVD) are replaced by modern native APIs.
+No. An emulator runs a virtual PowerPC CPU and simulates GameCube registers and memory at runtime. Nightjar is a native C++ port: the game source was reconstructed by decompilation and compiles directly to native AArch64, ARMv7-A and x86_64 machine instructions. Hardware calls (GX, AX, DVD) are replaced by modern native APIs.
 </details>
 
 <details>
 <summary><b>Do I need a high-end smartphone to play?</b></summary>
 <br>
-No. Nightjar was specifically engineered and profiled on a 2014 Samsung Galaxy S5 (Snapdragon 801/805, 32-bit ARM). Because there is no emulation overhead, the engine consumes only ~16 Mcycles/frame (the actual power budget of a GameCube). Modern devices run the game effortlessly with minimal battery drain and zero thermal throttling.
+No. Nightjar was developed and profiled on a 2014 Samsung Galaxy S5 (32-bit ARM) with power saving left on, and the design target is the budget of a GameCube (~16 Mcycles per frame). Performance on other devices is still being measured.
 </details>
 
 <details>
@@ -362,13 +379,13 @@ Yes. Nightjar reads and writes standard GameCube memory card raw image files (<c
 <details>
 <summary><b>Which game versions are supported?</b></summary>
 <br>
-Nightjar includes multi-region support in a single unified binary, supporting both <b>Retail USA (NTSC-U, G4BE08)</b> and <b>Retail Europe (PAL, G4BP08)</b> Disc 1 and Disc 2. Supported formats include uncompressed <code>.iso</code>, <code>.gcm</code>, and compressed <code>.rvz</code>.
+The native core is built from the decompilation of the **Debug prototype (G4BE08, 25 Nov 2004)**: with that disc, code and data match. **USA retail (G4BE08)** runs the same code with retail data (experimental). **Europe retail (G4BP08)** is accepted by the launcher but has not been tested on the native core yet. Disc 1 and Disc 2, formats `.iso`, `.gcm`, `.rvz`.
 </details>
 
 <details>
 <summary><b>Does Nightjar support mods and custom content?</b></summary>
 <br>
-Yes. Nightjar includes an integrated texture replacement pipeline capable of loading high-definition textures by hash, as well as native C++ gameplay modifications (such as the drivable police car mod).
+Partly. A mod manager (`.njmod`: replacement textures by hash, replacement files) and gameplay mods written in C++ (drivable police car, playable characters) exist. Support for installing mods made for the 2007 PC release and the 2014 UHD release is planned (texture and file mods first, through an importer that reads your own game folder); models and animations come later.
 </details>
 
 ---
@@ -386,8 +403,8 @@ Please read [LEGAL.md](LEGAL.md) for full compliance and licensing guidelines.
 
 ## 🤝 Credits & Acknowledgements
 
-- **st4rwhx**: Project lead, native port architecture, GameCube platform abstraction layer (`port/`), Nightjar engine runtime, Android (ARM32/ARM64) and iOS (Metal) native implementations, dynamic touch controls, and initial symbol recovery pipeline.
-- **Aditya "Adonis" Singh**: Author of the upstream GameCube matching decompilation project ([adonis-singh/re4](https://github.com/adonis-singh/re4)), dedicated to the public domain under CC0 1.0.
+- **st4rwhx**: Project lead. Own decompilation work from 10 September 2026 (recovery of the 10,383 debug symbols from the Debug disc, Ghidra and decomp-toolkit setup, first byte-identical matches, whole-DOL reconstruction pipeline), then the native port architecture, GameCube platform abstraction layer (`port/`), Nightjar engine runtime, Android (ARM32/ARM64) and iOS (Metal) native implementations, dynamic touch controls, and initial symbol recovery pipeline.
+- **Aditya "Adonis" Singh**: Author of the complete GameCube matching decompilation (992 units, 100 percent byte-identical) that this port is built on ([adonis-singh/re4](https://github.com/adonis-singh/re4)), dedicated to the public domain under CC0 1.0.
 - **Capcom & Nintendo**: Original creators of Resident Evil 4 and the Nintendo GameCube console.
 - **Open-Source Libraries & Community**:
   - [SDL2](https://www.libsdl.org/) (zlib license)
