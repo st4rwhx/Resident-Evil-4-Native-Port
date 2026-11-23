@@ -20,9 +20,18 @@ typedef unsigned short u16;
  * 0x80000000, l'image du programme ailleurs dans la fenetre : meme plage large qu'en x86 32 bits. */
 /* x86 32 bits (banc G0, MuMu, 15/11) : le programme est charge vers 0x56000000 et la pile est sous 0xFFFF0000 ; les
  * decalages de fichier restent petits (sous 0x10000000). 0xFFFFFFFF (sentinelle -1) reste invalide. */
+#if defined(__APPLE__) && defined(__LP64__)
+/* iOS (23/11) : l'image du programme est chargee juste au-dessus de 4 Go (0x1_0xxx_xxxx) : ses variables statiques ont des
+ * valeurs 32 bits entre 0 et ~0x0D000000, donc SOUS 0x10000000. Avec l'ancien plancher, tous les tests « pointeur plausible »
+ * (cLightInfo::init2, model.cpp, trans.cpp...) les refusaient : lumieres non initialisees, Leon et son arme jamais dessines. */
+#define PORT_PTR_MIN 0x00100000
+#define PORT_PTR_MAX 0xFFFDFFFF
+#define PORT_PTR_SPAN 0xFFEDFFFF
+#else
 #define PORT_PTR_MIN 0x10000000
 #define PORT_PTR_MAX 0xFFFDFFFF
 #define PORT_PTR_SPAN 0xEFFDFFFF
+#endif
 #else
 #define PORT_PTR_MIN 0x80000000
 #define PORT_PTR_MAX 0xBFFFFFFF
