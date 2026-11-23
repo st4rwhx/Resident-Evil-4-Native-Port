@@ -25,6 +25,10 @@
 #include <cstdlib>
 #include <cstring>
 #include <dlfcn.h>
+#ifdef __APPLE__
+#include <mach/mach.h>
+#include <mach/vm_map.h>
+#endif
 
 // Sites de conversions flottant -> entier hors intervalle (version PORT_UBSAN_FLOAT=1), voir plus bas.
 extern "C" int port_guard_page(unsigned long a);
@@ -98,6 +102,18 @@ Watch g_watch[8];
 int g_memfd = -1;
 
 // Lecture / ecriture sures n'importe ou dans le processus : /proc/self/mem rend une erreur au lieu d'une faute.
+#ifdef __APPLE__
+// iOS (23/11) : pas de /proc ; lecture et ecriture par la Mach VM du processus (rendent une erreur au lieu d'une faute).
+bool mem_read(unsigned long a, void* out, unsigned n)
+{
+    vm_size_t got = n;
+    return vm_read_overwrite(mach_task_self(), (vm_address_t) a, n, (vm_address_t) out, &got) == KERN_SUCCESS && got == n;
+}
+bool mem_write(unsigned long a, const void* in, unsigned n)
+{
+    return vm_write(mach_task_self(), (vm_address_t) a, (vm_offset_t) in, (mach_msg_type_number_t) n) == KERN_SUCCESS;
+}
+#else
 bool mem_read(unsigned long a, void* out, unsigned n)
 {
     if (g_memfd < 0) g_memfd = open("/proc/self/mem", O_RDWR);
@@ -116,6 +132,7 @@ bool mem_write(unsigned long a, const void* in, unsigned n)
     return g_memfd >= 0 && pwrite64(g_memfd, in, n, (off64_t) a) == (ssize_t) n;
 #endif
 }
+#endif
 void hexs(char* out, const unsigned char* b, unsigned n)
 {
     static const char hx[] = "0123456789abcdef";

@@ -22,7 +22,8 @@ ADB = os.environ.get('ADB', r'C:\Android\platform-tools\adb.exe')
 
 
 def connect(dev):
-    subprocess.run([ADB, '-s', dev, 'forward', 'tcp:7770', 'tcp:7770'], check=True, capture_output=True)
+    if dev != 'ios':   # iPhone (23/11) : pas d'adb ; port ouvert par « python -m pymobiledevice3 usbmux forward 7770 7770 » (portable)
+        subprocess.run([ADB, '-s', dev, 'forward', 'tcp:7770', 'tcp:7770'], check=True, capture_output=True)
     s = socket.create_connection(('127.0.0.1', 7770), timeout=5)
     s.settimeout(3)
     f = s.makefile('rwb')
@@ -101,6 +102,9 @@ def symboles(binaire):
                 if len(parts) == 3:
                     _syms.setdefault(parts[2], int(parts[0], 16))
             json.dump(_syms, open(cache, 'w'))
+    if '__mh_execute_header' in _syms:   # Mach-O : llvm-nm donne des adresses depuis 0x100000000 ; le Studio veut des decalages
+        h = _syms['__mh_execute_header']
+        _syms = {k: v - h for k, v in _syms.items()}
     return _syms
 
 
