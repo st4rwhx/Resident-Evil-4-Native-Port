@@ -2,19 +2,19 @@
 
 ![Nightjar — Resident Evil 4 Native Port](images/banner.jpg)
 
-# Nightjar: Resident Evil 4 (GameCube) native port for iPhone, Android and PC
+# Nightjar: Resident Evil 4 (GameCube) native port for Android and iPhone
 ### Source port built on the game's decompilation. No emulator, no JIT. Bring your own disc.
 
 [![License: CC0-1.0](https://img.shields.io/badge/License-CC0_1.0-lightgrey.svg)](https://creativecommons.org/publicdomain/zero/1.0/)
 [![Discord](https://img.shields.io/badge/Discord-join-7289da?logo=discord&logoColor=white)](https://discord.gg/AXAzExECSv)
 [![Status](https://img.shields.io/badge/status-in%20development-orange.svg)](#-project-status-read-this-first)
-[![Platforms: Windows | Linux | Android | iOS](https://img.shields.io/badge/Platforms-Windows%20%7C%20Linux%20%7C%20Android%20%7C%20iOS-blue.svg)]()
+[![Platforms: Android | iOS](https://img.shields.io/badge/Platforms-Android%20%7C%20iOS-blue.svg)]()
 [![Architecture: ARM32 | ARM64 | x86 | x86_64](https://img.shields.io/badge/Arch-ARM32%20%7C%20ARM64%20%7C%20x86%20%7C%20x86__64-orange.svg)]()
-[![Graphics: GLES 3.0 | OpenGL 3.3](https://img.shields.io/badge/Graphics-GLES%203.0%20%7C%20OpenGL%203.3-green.svg)]()
+[![Graphics: OpenGL ES](https://img.shields.io/badge/Graphics-OpenGL%20ES-green.svg)]()
 
 <br>
 
-| Android (ARM32 / ARM64) | Apple iOS (OpenGL ES) | Windows & Linux (PC) |
+| Android (ARM32 / ARM64) | Apple iOS (OpenGL ES) | PC (0.1.x engine builds, Discord) |
 |:---:|:---:|:---:|
 | <img src="images/platform_android.png" width="220" alt="Nightjar Android"/> | <img src="images/platform_ios.png" width="220" alt="Nightjar iOS"/> | <img src="images/platform_pc.png" width="220" alt="Nightjar PC"/> |
 
@@ -32,7 +32,7 @@
 
 ---
 
-**Nightjar** is a native source port and standalone C++ engine runtime for **Resident Evil 4 (Nintendo GameCube, G4BE08 / G4BP08)**, built on a complete decompilation of the game, targeting **Android**, **iOS**, **Windows**, and **Linux**. See the status table below for what works today on each platform.
+**Nightjar** is a native source port and standalone C++ engine runtime for **Resident Evil 4 (Nintendo GameCube, G4BE08 / G4BP08)**, built on a complete decompilation of the game, targeting **Android** and **iOS**. There is no native Windows or Linux build yet: the earlier 0.1.x engine builds for PC are shared on the Discord. See the status table below for what works today on each platform.
 
 **There is no emulator and no JIT.** The game code was decompiled from the GameCube PowerPC binary (a shared effort, see Credits) and is recompiled into native machine instructions (AArch64, ARMv7-A, x86_64, x86) executing directly on the host. GameCube hardware subsystems (GX graphics, AX audio DSP, DVD, OS, Pad) are re-implemented on top of modern platform APIs (OpenGL ES 3.0 / OpenGL 3.3 / OpenSL ES / AudioUnit / SDL2).
 
@@ -124,7 +124,7 @@ Unlike emulator widescreen FOV hacks that cause object popping, broken culling o
 </div>
 
 ### 2. 16x Anisotropic Filtering & Runtime HD Texture Injection
-Nightjar replaces bilinear texture downsampling with full 16x anisotropic filtering, keeping distant architectural surfaces crystal clear. An integrated texture replacement engine loads modern high-definition texture packs on the fly by Redump hash:
+Nightjar replaces bilinear texture downsampling with full 16x anisotropic filtering, keeping distant architectural surfaces crystal clear. An integrated texture replacement engine loads modern high-definition texture packs on the fly by Redump hash (0.1.x engine builds; texture packs in the native core are not wired yet):
 
 <div align="center">
 
@@ -141,7 +141,7 @@ Nightjar replaces bilinear texture downsampling with full 16x anisotropic filter
 </div>
 
 ### 3. Wii Edition 3D Pointer Aiming
-Mouse on PC and touch laser on mobile utilize real Wii pointer aiming logic. Bullets hit precisely where the cursor points in 3D world space, accompanied by the Wii Edition reticle and dynamic hit markers.
+Mouse on PC and touch laser on mobile utilize real Wii pointer aiming logic (0.1.x engine builds; in the native core only the Wii knife controls are wired so far). Bullets hit precisely where the cursor points in 3D world space, accompanied by the Wii Edition reticle and dynamic hit markers.
 
 ---
 
@@ -213,6 +213,8 @@ To demonstrate real-world performance, stability, and zero-emulation execution, 
 
 ## 📊 Emulation vs. True Native Port
 
+*Several rows below describe the 0.1.x engine builds; the native core is catching up (see Project Status).*
+
 | Feature | Dolphin / Traditional Emulators | Nightjar Native Port |
 |---|---|---|
 | **Execution Model** | CPU JIT translation / Interpreter overhead | **Native machine code compiled from the decompiled source (no emulated CPU)** |
@@ -233,7 +235,7 @@ All versions follow the strict **Bring Your Own Game (BYOG)** policy under the *
 
 | Version | Release Date | Platforms | Key Highlights & Milestones |
 |---|---|---|---|
-| [**Nightly (Latest)**](releases/tag/nightly) | November 20, 2026 | Windows, Android (iOS build outdated, see status) | **Native core built from the decompilation**: Live in-game Wardrobe & full playable character roster (Leon 5 outfits, Ashley, Ada, HUNK, Krauser playable mod with boss moves & mutant arm, Wesker, Luis), rebuilt touch HUD (0.1.7+), procedural icons. |
+| [**Nightly (Latest)**](releases/tag/nightly) | November 20, 2026 | Android (iOS build outdated, Windows zip being replaced, see status) | **First public native core built from the decompilation** (Android arm32 / arm64 APKs). In the native core the wardrobe covers Leon's outfits; the other playable characters, the rebuilt touch HUD and the procedural icons are features of the 0.1.x engine builds and are being rebuilt for the native core. |
 | [**v0.1.9**](tree/v0.1.9) | October 29, 2026 | iOS, PC, Android | **Apple iOS & 64-bit Core**: First iOS `.ipa` (about 26 FPS on an iPhone 15, 0.1.x engine) via the CAEAGLLayer bridge, floating virtual analog stick, extended settings menu. |
 | [**v0.1.8**](tree/v0.1.8) | October 22, 2026 | PC, Android (64/32/x86) | **Unified Multi-Region & RVZ**: Automated detection of USA (`G4BE08`) and Europe (`G4BP08`), direct reading of compressed `.rvz` archives, 100% offline startup. |
 | [**v0.1.7**](tree/v0.1.7) | October 21, 2026 | PC, Android (64/32/x86) | **Major Overhaul**: 0-second door transitions, 2x frametime reduction (16 ms in village), rebuilt adaptive touch HUD with real-time weapon preview, `.njmod` mod manager. |
@@ -250,11 +252,11 @@ All versions follow the strict **Bring Your Own Game (BYOG)** policy under the *
 
 | Platform | Architecture | Status | Graphics Backend | Audio Backend | Input Methods |
 |---|---|---|---|---|---|
-| **Android** | `arm64-v8a` (64-bit ARM) | Testing (native core, USA/Debug data) | OpenGL ES 3.0 | OpenSL ES / AAudio | Dynamic Touch HUD, Bluetooth Gamepads |
+| **Android** | `arm64-v8a` (64-bit ARM) | Testing (native core, Debug disc) | OpenGL ES 3.0 | OpenSL ES | Dynamic Touch HUD, Bluetooth Gamepads |
 | **Android** | `armeabi-v7a` (32-bit ARM) | Reference device: Galaxy S5+, about 17 fps measured on 23 Nov 2026, optimisation in progress | OpenGL ES 3.0 | OpenSL ES | Dynamic Touch HUD, USB/OTG Gamepads |
 | **iOS** | `arm64` (iOS 16+) | **Work in progress**: boots, shows the game and plays sound; menu input, inventory, laser/effects and character selection are being fixed. Sideload only | OpenGL ES (EAGL) | AudioUnit | Touch overlay |
-| **Windows** | `x86_64` / `x86` | Builds from the same sources; the prebuilt zip on Releases is being replaced | OpenGL 3.3 / GLES 3.0 | SDL2 / WASAPI | Keyboard and Mouse (Free Aim), XInput / DirectInput |
-| **Linux** | `x86_64` | Builds from the same sources, not yet tested | OpenGL 3.3 / SDL2 | SDL2 | Gamepads, Keyboard and Mouse |
+| **Windows** | `x86_64` | **No native build yet.** The 0.1.x engine builds (Discord) are a different, earlier engine; the zip on Releases is being replaced | n/a | n/a | n/a |
+| **Linux** | `x86_64` | **No build yet.** Not tried, not tested | n/a | n/a | n/a |
 
 ---
 
@@ -285,7 +287,7 @@ Resident-Evil-4-Native-Port/
    - **Cross-Architectural Reference**: Cross-referenced against the PlayStation 2 Review Debug ELF (`.mdebug` section with 12,658 procedures and 701,913 local symbols) and Wii Edition call graphs.
    - **Strict Verification**: Every translation unit is compiled and verified against original disc binaries using `decomp-toolkit` and `objdiff`.
 
-2. **Graphics Hardware Translation (`port/gx/`)**:
+2. **Graphics Hardware Translation (`port/njgfx/`)**:
    - **Direct Hardware Translation**: Replaces Nintendo GameCube GX FIFO command lists with direct modern draw calls.
    - **Custom TEV Shader Generator**: Translates the GameCube's 16-stage Texture Environment (TEV) register combiners dynamically into optimized GLSL (OpenGL ES 3.0 / OpenGL 3.3) fragment shaders.
    - **Accurate Texture Formats**: Full native hardware decoding for GameCube CMPR (DXT1/BC1), RGB5A3, RGBA8, IA8, and I4 formats.
@@ -304,9 +306,9 @@ Nightjar is under heavy development. What is verified today, and what is not:
 | Area | State |
 |---|---|
 | Debug prototype disc (G4BE08, Nov 2004) | The reference: code and data match |
-| USA retail disc | Runs the same native code with retail data, experimental |
+| USA retail disc | **Not verified with the native core.** The native code comes from the Debug prototype; retail discs differ in about one function in five. The launcher recognises the disc, nothing more is claimed |
 | Europe retail disc | Accepted by the launcher; native core support just added, **untested** |
-| Windows, Android | The most tested platforms |
+| Android | The most tested platform: the native core runs the game from the title screen (rare crashes). There is no native Windows or Linux build yet |
 | iOS | Work in progress: the app starts, extracts the disc, shows the game and plays sound; menu input, inventory, laser/effects, 60 fps and character selection are known problems being fixed. The IPA attached to the nightly release is **outdated** and will be replaced |
 | Speed | Galaxy S5+ (power saving left on): about 17 fps measured on 23 Nov 2026; 30 fps is the target. Other devices: not measured yet |
 | Mods | `.njmod` manager exists; installing 2007 PC / 2014 UHD mods in the native core is being built (see FAQ) |
@@ -320,8 +322,7 @@ Nightjar is under heavy development. What is verified today, and what is not:
 1. Obtain a build for your platform (see Releases; what is available per platform is listed in the status table above):
    - **Android**: Install `Nightjar.apk`.
    - **iOS**: Sideload `Nightjar.ipa` using AltStore, TrollStore, or Xcode.
-   - **Windows**: Run `Nightjar.exe`.
-   - **Linux**: Launch `./nightjar`.
+   - **Windows / Linux**: no native build yet (the 0.1.x PC builds are on the Discord).
 2. On first launch, the **Nightjar Launcher** will prompt you to select your legal GameCube disc image (`.iso`, `.gcm`, or `.rvz`).
 3. The launcher automatically validates disc integrity, extracts the necessary assets locally into your private application storage, and launches the native port.
 
@@ -337,12 +338,8 @@ Nightjar is under heavy development. What is verified today, and what is not:
 git clone https://github.com/st4rwhx/Resident-Evil-4-Native-Port.git
 cd Resident-Evil-4-Native-Port
 
-# 2. Engine runtime and recompiler (CMake). This does not build the game core by itself.
-cmake -B build -G "Visual Studio 17 2022" -A x64
-cmake --build build --config Release
-
-# 3. Android APK (needs the native core built first, see BUILDING.md section 2)
-./android/build_apk.sh arm64-v8a
+# 2. Android (ARM32), from this clone to an APK: follow BUILDING.md section 2.1
+#    (engine, game code, final link, APK; checked on Windows with the NDK r26d, 24 Nov 2026)
 
 # 4. iOS (arm64): see BUILDING.md, section 4 (macOS and Xcode toolchain, not a one-command build yet)
 
@@ -376,13 +373,13 @@ Nightjar uses GameCube memory card raw images (<code>.raw</code>), so a Dolphin 
 <details>
 <summary><b>Which game versions are supported?</b></summary>
 <br>
-The native core is built from the decompilation of the **Debug prototype (G4BE08, 25 Nov 2004)**: with that disc, code and data match. **USA retail (G4BE08)** runs the same code with retail data (experimental). **Europe retail (G4BP08)** is accepted by the launcher but has not been tested on the native core yet. Disc 1 and Disc 2, formats `.iso`, `.gcm`, `.rvz`.
+The native core is built from the decompilation of the **Debug prototype (G4BE08, 25 Nov 2004)**: with that disc, code and data match. **USA retail (G4BE08)** is recognised by the launcher but has **not been verified** with the native core: retail discs differ from the Debug prototype in about one function in five. **Europe retail (G4BP08)** is accepted by the launcher but has not been tested on the native core yet. Disc 1 and Disc 2, formats `.iso`, `.gcm`, `.rvz`.
 </details>
 
 <details>
 <summary><b>Does Nightjar support mods and custom content?</b></summary>
 <br>
-Partly. A mod manager (`.njmod`: replacement textures by hash, replacement files) and gameplay mods written in C++ (drivable police car, playable characters) exist. Support for installing mods made for the 2007 PC release and the 2014 UHD release is planned (texture and file mods first, through an importer that reads your own game folder); models and animations come later.
+Partly. A mod manager (`.njmod`: replacement textures by hash, replacement files) and gameplay mods written in C++ (drivable police car, playable characters) exist in the 0.1.x engine builds; installing them in the native core is not wired yet (replacement files are the first step, written but not tested in game). Support for installing mods made for the 2007 PC release and the 2014 UHD release is planned (texture and file mods first, through an importer that reads your own game folder); models and animations come later.
 </details>
 
 ---
