@@ -260,7 +260,12 @@ ScePrim* SceExec(int prio, TaskFunc func, int arg, u8 flag, int otPrio, void* mo
 
     if (prio == 0) {
         SetTaskModelPtr(model, 0);
+#if PORT_P64
+        // 64 bits (24/11) : meme decodage que TaskStart ; l'argument entier peut porter une adresse GameCube (base | v).
+        ((void (*)(void*)) (void (*)(int)) func)(port_ptr64((u32) arg));
+#else
         ((void (*)(int)) func)(arg);
+#endif
         return 0;
     }
     if ((u32) prio > 17) {
