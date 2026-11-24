@@ -40,6 +40,12 @@ COMMON = ['-DRE4_PORT', '-DDEBUG=1', '-DVERSION_G4BE08', '-D__GEKKO__',
           # l'autre, des calculs signes debordent volontairement, et l'image doit rester celle des
           # flottants separes (pas de fusion multiplication-addition).
           '-fno-strict-return', '-fno-strict-aliasing', '-fwrapv', '-ffp-contract=off']
+# Diffusion (24/11) : le chemin du depot sur la machine de compilation ne doit pas finir dans les binaires publics. Il
+# y etait : __FILE__ des assertions du SDK (C:/re4n/re4port/src/lib/...) et chemins de debogage, lisibles dans libnjcore.so.
+# Remplace par `.`. Non applique avec PORT_TYPES (verite_dwarf lit les chemins) ni avec PORT_KEEP_PATHS=1 (diagnostic).
+if not os.environ.get('PORT_TYPES') and os.environ.get('PORT_KEEP_PATHS') != '1':
+    for _root in sorted({ROOT, ROOT.replace(chr(92), '/')}):
+        COMMON += ['-ffile-prefix-map=%s=.' % _root, '-fmacro-prefix-map=%s=.' % _root]
 # PORT_TYPES=1 (17/11, phase Vérité) : types complets dans le binaire non épuré (-g au lieu de -g1). L'APK n'en garde
 # rien (build_apk.sh épure libnjcore.so). Sert à port/outils/verite_dwarf.py (décalages réels contre commentaires du
 # décompilé) et à l'oracle typé (noms et types de chaque champ). Utiliser un --out séparé : l'option invalide le cache.
