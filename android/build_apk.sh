@@ -22,7 +22,7 @@ NDK=${ANDROID_NDK:-C:/android/android-ndk-r26d}
 BT=$SDK/build-tools/35.0.0
 PLATFORM=$SDK/platforms/android-34/android.jar
 EXPORT=${NJ_EXPORT_DIR:-C:/re4n/export}
-OUT=C:/re4n/apk
+OUT=${NJ_OUT_DIR:-C:/re4n/apk}   # NJ_OUT_DIR : dossier de sortie (defaut : celui du mainteneur)
 ABIS=("$@"); [ ${#ABIS[@]} -eq 0 ] && ABIS=(arm64-v8a)
 NINJA=$(cygpath -m "$(command -v ninja)")
 STRIP=$NDK/toolchains/llvm/prebuilt/windows-x86_64/bin/llvm-strip.exe
@@ -32,7 +32,7 @@ rm -rf "$OUT/lib"/* "$OUT/classes"/* "$OUT/dex"/*
 
 for abi in "${ABIS[@]}"; do
     # NJ_SUFFIX : dossier de build a part (ex. -nj pour Nightjar, sources dans NJ_EXPORT_DIR).
-    B=C:/re4n/android-$abi${RELEASE:+-release}${NJ_SUFFIX:-}
+    B=${NJ_BUILD_DIR:-C:/re4n/android-$abi${RELEASE:+-release}${NJ_SUFFIX:-}}   # NJ_BUILD_DIR : dossier CMake du moteur deja construit
     if [ -n "${PREBUILT:-}" ]; then
         # bibliotheque compilee ailleurs (portable), copiee dans $B : seulement la retirer et l'empaqueter
         mkdir -p "$OUT/lib/$abi"
@@ -129,8 +129,8 @@ python "$(cygpath -m "$HERE/apk_add.py")" "$OUT/base.apk" "$OUT/unsigned.apk" "$
 # passe aleatoire (release.pass), crees au premier passage, qui ne quittent jamais cette machine.
 # A GARDER PRECIEUSEMENT : Android refuse une mise a jour signee avec une autre cle.
 if [ -n "${RELEASE:-}" ]; then
-    KS=C:/re4n/apk/release.keystore
-    PASSF="$(cygpath -u C:/re4n/apk/release.pass)"
+    KS=$OUT/release.keystore
+    PASSF="$(cygpath -u "$OUT/release.pass")"
     if [ ! -f "$(cygpath -u "$KS")" ]; then
         python -c "import secrets; print(secrets.token_urlsafe(24))" > "$PASSF"
         P=$(cat "$PASSF")
@@ -139,7 +139,7 @@ if [ -n "${RELEASE:-}" ]; then
     fi
     P=$(cat "$PASSF")
 else
-    KS=C:/re4n/apk/debug.keystore
+    KS=$OUT/debug.keystore
     P=android
     [ -f "$KS" ] || keytool -genkeypair -keystore "$KS" -storepass android -keypass android \
         -alias debug -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=Debug" >/dev/null 2>&1
