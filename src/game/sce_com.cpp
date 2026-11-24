@@ -478,6 +478,14 @@ void SceInitItemEvent()
 }
 
 #include "flag_rsf.h"
+// 64 bits (24/11) : le rappel d'un evenement d'objet (SceSetItemEvent) recoit son argument dans un int qui porte l'adresse
+// GameCube de l'objet (r103_openShelf(R103Shelf*)...) ; passe tel quel il arrivait sans la base de la fenetre. Meme
+// decodage que TaskStart : un rappel qui attend un int lit les 32 bits bas, inchanges.
+#if PORT_P64
+#define SCE_ITEMEV_CALL(e) (((void (*)(void*)) (void (*)(int)) (e)->func)(port_ptr64((u32) (e)->arg)))
+#else
+#define SCE_ITEMEV_CALL(e) ((e)->func((e)->arg))
+#endif
 
 extern "C" void SceExecItemEvent(SceItemEvent* e);
 
@@ -504,14 +512,14 @@ void SceExecItemEvent(SceItemEvent* e)
     SceUpCutStart();
     if (e->cut >= 0) {
         CamCtrl.CutCall((s8) e->cut);
-        e->func(e->arg);
+        SCE_ITEMEV_CALL(e);
         while (CamCtrl.IsMotionEnd() == 0) {
             SceSleep(1);
         }
         SceSleep(0xF);
         CamCtrl.Comeback(0);
     } else {
-        e->func(e->arg);
+        SCE_ITEMEV_CALL(e);
     }
     SceUpCutEnd();
     for (i = 0; i < 16; i++) {
