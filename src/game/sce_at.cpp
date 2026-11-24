@@ -858,7 +858,12 @@ static int sceAtFunc_exec(SceAtWork* w, cModel* m)
     }
     if (w->prio == 0) {
         SetTaskModelPtr(m, 0);
+#if PORT_P64
+        // 64 bits (24/11) : meme decodage que TaskStart ; l'argument entier peut porter une adresse GameCube (base | v).
+        ((void (*)(void*)) (void (*)(int)) w->func)(port_ptr64((u32) w->arg));
+#else
         ((void (*)(int)) w->func)(w->arg);
+#endif
     } else {
         SceExec(w->prio, w->func, w->arg, w->x45, w->x44, m);
     }
