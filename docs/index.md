@@ -1,9 +1,9 @@
 ---
-title: "Resident Evil 4 on iPhone, Android and PC: Nightjar native port"
-description: "Play Resident Evil 4 (GameCube) natively on iPhone, iPad, Android and PC. Nightjar is an open source port built on the game's decompilation: no emulator, no JIT. You bring your own disc."
+title: "Resident Evil 4 on Android and iPhone: Nightjar native port"
+description: "Resident Evil 4 (GameCube) running natively on Android and iPhone. Nightjar is an open source port built on the game's decompilation: no emulator, no JIT. You bring your own disc."
 ---
 
-# Resident Evil 4 (GameCube) on iPhone, Android and PC
+# Resident Evil 4 (GameCube) on Android and iPhone
 
 **Nightjar** is an open source (CC0) port of *Resident Evil 4* for the Nintendo GameCube. It is built on a complete decompilation of the game's code, recompiled natively for your device: **no emulator, no JIT**. You supply your own legally dumped disc; nothing from the game is distributed here.
 
@@ -13,12 +13,11 @@ description: "Play Resident Evil 4 (GameCube) natively on iPhone, iPad, Android 
 
 | Platform | State |
 |---|---|
-| Windows | Playable |
-| Android (ARM32 and ARM64) | Testing; reference device is a 2014 Galaxy S5 |
-| **iPhone / iPad (iOS)** | **Work in progress**: starts, extracts the disc, loads rooms, plays sound; display and sound are being fixed |
-| Linux | Same sources, not tested yet |
+| Android (ARM32 and ARM64) | Runs the game from the title screen, with rare crashes. Reference device: a 2014 Galaxy S5+ (about 17 fps measured on 23 Nov 2026; 30 fps is the goal, not a result) |
+| **iPhone (iOS)** | **Work in progress**: the game runs with image, sound and Leon on screen. The laser does not show yet; touch menus and the inventory are being worked on |
+| Windows and Linux | No native build yet. The earlier 0.1.x engine builds for PC are shared on the Discord |
 
-Discs: the Debug prototype (G4BE08, Nov 2004) is the reference. USA retail runs with the same native code (experimental). Europe retail is accepted but untested.
+Discs: the Debug prototype (G4BE08, Nov 2004) is the reference. USA and Europe retail discs are recognised by the launcher but are not supported by the native core yet.
 
 ## How to try it on iPhone
 
