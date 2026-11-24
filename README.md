@@ -319,7 +319,16 @@ Nightjar is under heavy development. What is verified today, and what is not:
 
 ## 🕹️ Quick Start (Playing)
 
-**Read this first: which disc works today.** The native core is verified with the **Debug prototype disc (G4BE08)** only. The USA and Europe retail discs are **not supported by the native core yet**: the launcher may recognise them, but the game is not expected to run correctly. Support for retail discs is the next big goal (see the status table above). Nothing from the game is shipped here: you bring your own disc.
+**Read this first: there are two ways to play, depending on your disc.**
+
+| Your disc | What to use | Where |
+|---|---|---|
+| **USA or Europe retail disc** (what most people own) | **Nightjar 0.1.9** (the earlier engine builds: PC, Android 32/64-bit and x86, iPhone) | **Discord**, not here: https://discord.gg/AXAzExECSv |
+| **Debug prototype disc (G4BE08)**, or you want the experimental open-source core | **The native nightly on this page** (below) | GitHub release "nightly" |
+
+Why two tracks: the native core in this repository is verified with the Debug prototype disc only. Retail discs are **not supported by the native core yet** (the launcher may recognise them, but the game is not expected to run correctly); this is the next big goal. The 0.1.9 builds do play USA and Europe discs, but they contain game code translated from the retail discs, so they are closed and are **not hosted on GitHub**: that is why they stay on the Discord. They will not be updated while the native core catches up. Nothing from the game is shipped in this repository: you always bring your own disc.
+
+**The steps below are for the native nightly (Debug disc).** For a USA or Europe retail disc, use 0.1.9 from the Discord (see the table above).
 
 1. Get a build from the [nightly release](https://github.com/st4rwhx/Resident-Evil-4-Native-Port/releases/tag/nightly) (no account needed):
    - **Android, recent phones (64-bit)**: `Nightjar-Native-Nightly-Android-arm64.apk`. Allow installing from this source when Android asks. If you are unsure, use this one.
