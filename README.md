@@ -319,12 +319,18 @@ Nightjar is under heavy development. What is verified today, and what is not:
 
 ## 🕹️ Quick Start (Playing)
 
-1. Obtain a build for your platform (see Releases; what is available per platform is listed in the status table above):
-   - **Android**: Install `Nightjar.apk`.
-   - **iOS**: Sideload `Nightjar.ipa` using AltStore, TrollStore, or Xcode.
-   - **Windows / Linux**: no native build yet (the 0.1.x PC builds are on the Discord).
-2. On first launch, the **Nightjar Launcher** will prompt you to select your legal GameCube disc image (`.iso`, `.gcm`, or `.rvz`).
-3. The launcher automatically validates disc integrity, extracts the necessary assets locally into your private application storage, and launches the native port.
+**Read this first: which disc works today.** The native core is verified with the **Debug prototype disc (G4BE08)** only. The USA and Europe retail discs are **not supported by the native core yet**: the launcher may recognise them, but the game is not expected to run correctly. Support for retail discs is the next big goal (see the status table above). Nothing from the game is shipped here: you bring your own disc.
+
+1. Get a build from the [nightly release](https://github.com/st4rwhx/Resident-Evil-4-Native-Port/releases/tag/nightly) (no account needed):
+   - **Android, recent phones (64-bit)**: `Nightjar-Native-Nightly-Android-arm64.apk`. Allow installing from this source when Android asks. If you are unsure, use this one.
+   - **Android, older phones (32-bit, for example Galaxy S5+)**: `Nightjar-Native-Nightly-Android-arm32.apk`. This file is an older build: its launcher may behave differently from what is described below, and a replacement is being prepared.
+   - **iOS**: the IPA on the release is **outdated** and will be replaced; sideloading (AltStore, TrollStore or Xcode) is needed and the iOS build has known problems (see the status table).
+   - **Windows / Linux**: no native build yet.
+2. On first launch, the app asks you to select your own GameCube disc image (`.iso`, `.gcm` or `.rvz`) with the file picker.
+3. It checks the disc, extracts the data it needs into the app's private storage on your device, then starts the game. The first launch takes a little while.
+4. The game crashes now and then. If it does, open an issue and say your device, the build you used and what you were doing.
+
+Help and bug reports: open an [issue](https://github.com/st4rwhx/Resident-Evil-4-Native-Port/issues) or join the optional [Discord](https://discord.gg/AXAzExECSv). No sign-in is required to play.
 
 ---
 
