@@ -30,8 +30,13 @@ endif()
 # Reprendre les sources deja telechargees par la construction Windows : pas de clone a chaque
 # configuration, et les memes versions exactement.
 set(NJ_DEPS_DIR "${NJ_EXPORT_DIR}/build/_deps" CACHE PATH "Sources deja telechargees (SDL, toml++)")
-set(FETCHCONTENT_SOURCE_DIR_TOMLPLUSPLUS "${NJ_DEPS_DIR}/tomlplusplus-src" CACHE PATH "")
-set(FETCHCONTENT_SOURCE_DIR_SDL2 "${NJ_DEPS_DIR}/sdl2-src" CACHE PATH "")
+# Sans ces sources (cas d'un clone neuf, 24/11) : FetchContent les telecharge, aux versions declarees plus bas.
+if(EXISTS "${NJ_DEPS_DIR}/tomlplusplus-src")
+    set(FETCHCONTENT_SOURCE_DIR_TOMLPLUSPLUS "${NJ_DEPS_DIR}/tomlplusplus-src" CACHE PATH "")
+endif()
+if(EXISTS "${NJ_DEPS_DIR}/sdl2-src")
+    set(FETCHCONTENT_SOURCE_DIR_SDL2 "${NJ_DEPS_DIR}/sdl2-src" CACHE PATH "")
+endif()
 
 include(FetchContent) # dependances recuperees a la configuration
 FetchContent_Declare(tomlplusplus
@@ -210,6 +215,20 @@ option(NJ_DIVPROF "Compter les appelants de __aeabi_uldivmod / __aeabi_ldivmod" 
 if(NJ_DIVPROF AND ANDROID_ABI STREQUAL "armeabi-v7a")
     target_sources(main PRIVATE divprof.cpp)
     target_link_options(main PRIVATE "-Wl,--wrap=__aeabi_uldivmod" "-Wl,--wrap=__aeabi_ldivmod")
+endif()
+
+# Hors NJ_RELEASE aussi (24/11) : les chemins de la machine de compilation (C:/re4n/nightjar-gen/build/_deps/sdl2-src/... dans
+# les messages d'erreur de SDL, __FILE__ du moteur) ne doivent pas finir dans les APK publics. Les symboles restent (mesures).
+if(NOT NJ_RELEASE)
+    foreach(t main njruntime SDL2-static)
+        target_compile_options(${t} PRIVATE
+            "-ffile-prefix-map=${NJ_EXPORT_DIR}=." "-ffile-prefix-map=${NJ_DEPS_DIR}=." "-ffile-prefix-map=${CMAKE_BINARY_DIR}=." "-ffile-prefix-map=${CMAKE_SOURCE_DIR}=."
+            "-fmacro-prefix-map=${NJ_EXPORT_DIR}=." "-fmacro-prefix-map=${NJ_DEPS_DIR}=." "-fmacro-prefix-map=${CMAKE_BINARY_DIR}=." "-fmacro-prefix-map=${CMAKE_SOURCE_DIR}=.")
+    endforeach()
+    # Sans informations de type : le moteur n'utilise ni dynamic_cast ni typeid, et elles gardent le chemin des sources dans les noms
+    # des lambdas ("(lambda at C:/re4n/nj-m1/runtime/src/launcher/settings_menu.cpp:802:49)" dans libmain.so).
+    target_compile_options(njruntime PRIVATE -fno-rtti)
+    set_source_files_properties("${NJ_EXPORT_DIR}/runtime/src/core/main.cpp" PROPERTIES COMPILE_OPTIONS -fno-rtti)
 endif()
 
 # Build de diffusion : rien a lire dans libmain.so (docs/RELEASE.md, « Durcissement »).
