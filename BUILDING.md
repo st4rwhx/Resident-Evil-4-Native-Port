@@ -53,8 +53,61 @@ Scripts, in the order they are used:
 **Verified on a clean clone (23 November 2026, Windows, Android NDK r26d, Python 3.14, branch of this repository, default ARM32 target):**
 - `NDK=C:/android/android-ndk-r26d python port/build_game.py --jobs 8`: 371 units compiled, 0 failures.
 - `NDK=C:/android/android-ndk-r26d python port/build_rel.py --jobs 8`: 363 module objects, 110 modules ready, 0 failures (about 1.5 minutes).
-- Not reproduced from a clean clone: the link step and the APK (they need the engine libraries of section 3).
+- The link step and the APK, from a clean clone: see section 2.1 (checked on 24 November 2026).
 - Do not start two builds in the same folder at once: overlapping runs gave failures with an empty error text (probably because they overwrite each other's objects).
+
+### 2.1 Android ARM32, from a fresh clone to an APK (checked on 24 November 2026)
+
+Checked on Windows 11 with Git Bash, Android NDK r26d, Android SDK (platform 34, build-tools 35), JDK 21, CMake 3.20+, Ninja and Python 3.
+The result of this run was an APK of 25.4 MB: the archive is intact, it contains `libmain.so` and `libnjcore.so`, the native-core markers are present, and no build path or private name is left in the core library. **It was built and packaged this way; it was not run on a device from this exact configuration.** The maintainers' tested builds use the same steps with the engine configured with `-DNJ_DEVTOOLS=ON`.
+
+Set these once (forward slashes, Windows paths):
+
+```bash
+R=C:/path/to/clone                     # the repository root
+NDK=C:/android/android-ndk-r26d
+ENGINE=$R/_build_engine                # CMake build folder of the engine
+```
+
+1. **Engine** (SDL and toml++ are downloaded by CMake if you have no dependency folder):
+   ```bash
+   cmake -S $R/android -B $ENGINE -G Ninja -DCMAKE_BUILD_TYPE=Release \
+     -DCMAKE_TOOLCHAIN_FILE=$NDK/build/cmake/android.toolchain.cmake -DANDROID_ABI=armeabi-v7a \
+     -DANDROID_PLATFORM=android-24 -DNJ_EXPORT_DIR=$R -DNJ_NATIVE_ONLY=ON -DNJ_P3_JIT=OFF
+   ninja -C $ENGINE main
+   ```
+   About 1 minute to configure and 3 minutes to build on a 12-thread laptop.
+2. **Game code** (from the repository root; do not run two builds in the same folder at once):
+   ```bash
+   cd $R && export NDK PORT_OPT=-O2
+   python port/build_game.py --jobs 12 --quiet      # 371 units
+   python port/build_rel.py --jobs 12               # 110 modules
+   ```
+3. **Graphics bridge** (the renderer lives in the engine's headers, so it is compiled apart):
+   ```bash
+   B=$NDK/toolchains/llvm/prebuilt/windows-x86_64/bin
+   $B/clang++.exe --target=armv7-none-linux-androideabi24 -DNJ_DEVTOOLS=1 -DNJ_MOBILE=1 -DNJ_NO_WATCH -DANDROID -DNDEBUG \
+     -I$R/runtime/include -I$R/runtime/third_party/zstd -I$ENGINE/_deps/sdl2-build/include -I$ENGINE/_deps/sdl2-build/include/SDL2 \
+     -O2 -std=gnu++20 -mfpu=neon-vfpv4 -march=armv7-a -mthumb -funwind-tables -c port/njgfx/njgfx.cpp -o _port_build/njgfx.o
+   ```
+4. **Link.** `python port/build_game.py --link` only prepares the list of objects (`_port_build/game.rsp`) and applies the float-conversion fix; its own link step reports a failure with no missing symbol. The real link is this command:
+   ```bash
+   RE4_EXTRA_LINK="_port_build/njgfx.o $ENGINE/runtime/libnjruntime.a $ENGINE/runtime/libnj_imgui.a $ENGINE/_deps/sdl2-build/libSDL2.a -lOpenSLES -lGLESv1_CM -lm -ldl @port/gxn_wrap.rsp" \
+     python port/build_game.py --link --quiet --jobs 12
+   $B/armv7a-linux-androideabi28-clang++.cmd @_port_build/game.rsp -o _port_build/re4 -lEGL -lGLESv3 -llog -landroid \
+     -static-libstdc++ -Wl,--error-limit=0 _port_build/njgfx.o $ENGINE/runtime/libnjruntime.a $ENGINE/runtime/libnj_imgui.a \
+     $ENGINE/_deps/sdl2-build/libSDL2.a -lOpenSLES -lGLESv1_CM -lm -ldl -Wl,--allow-multiple-definition \
+     -Wl,--wrap=memset -Wl,--wrap=calloc -Wl,--wrap=malloc @port/gxn_wrap.rsp
+   ```
+5. **APK** (needs `JAVA_HOME` on a JDK 17 or 21, and `ANDROID_HOME` with platform 34 and build-tools 35):
+   ```bash
+   cd $R/android
+   NJ_OUT_DIR=$R/_build_apk NJ_BUILD_DIR=$ENGINE NJ_APP_ID=org.nightjar.natif PREBUILT=1 \
+     NJ_CORE_EXE=$R/_port_build/re4 NJ_DEPS_DIR=$ENGINE/_deps NJ_EXPORT_DIR=$R bash build_apk.sh armeabi-v7a
+   ```
+   The signed APK is `_build_apk/Nightjar.apk`, signed with a debug key created in that folder. Some `zip: header mismatch` warnings can appear during packaging; the archive passes `unzip -t`.
+
+If the copy of the repository comes from another machine with a different clock, run `find . -exec touch {} +` first: files dated in the future make Ninja report that `build.ninja` is "still dirty".
 
 **Known limits of these scripts today:**
 
