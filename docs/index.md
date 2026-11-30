@@ -1,34 +1,26 @@
 ---
-title: "Resident Evil 4 on Android and iPhone: Nightjar native port"
-description: "Resident Evil 4 (GameCube) running natively on Android and iPhone. Nightjar is an open source port built on the game's decompilation: no emulator, no JIT. You bring your own disc."
+title: "Resident Evil 4 (GameCube) native port for Android: Nightjar"
+description: "Nightjar is an experimental open source port of Resident Evil 4 (GameCube), built on the game's decompilation. Not an emulator. Current build: Android arm64. You bring your own disc."
 ---
 
-# Resident Evil 4 (GameCube) on Android and iPhone
+# Resident Evil 4 (GameCube) native port: Nightjar
 
-**Nightjar** is an open source (CC0) port of *Resident Evil 4* for the Nintendo GameCube. It is built on a complete decompilation of the game's code, recompiled natively for your device: **no emulator, no JIT**. You supply your own legally dumped disc; nothing from the game is distributed here.
+**Nightjar** is an experimental open source (CC0) port of *Resident Evil 4* for the Nintendo GameCube, built on a complete decompilation of the game's code and compiled natively for your device. **It is not an emulator.** You supply your own legally dumped disc; nothing from the game is distributed here.
 
-[Source code and releases](https://github.com/st4rwhx/Resident-Evil-4-Native-Port) · [Discord](https://discord.gg/AXAzExECSv)
+[Download, status and installation](../README.md) · [Source code and releases](https://github.com/st4rwhx/Resident-Evil-4-Native-Port) · [Discord](https://discord.gg/AXAzExECSv)
 
 ## Status
 
 | Platform | State |
 |---|---|
-| Android (ARM32 and ARM64) | Runs the game from the title screen, with rare crashes. Reference device: a 2014 Galaxy S5+ (about 17 fps measured on 23 Nov 2026; 30 fps is the goal, not a result) |
-| **iPhone (iOS)** | **Work in progress**: the game runs with image, sound and Leon on screen. The laser does not show yet; touch menus and the inventory are being worked on |
-| Windows and Linux | No native build yet. The earlier 0.1.x engine builds for PC are shared on the Discord |
+| Android 64-bit (arm64) | Current build: [nightly 2026-11-30](https://github.com/st4rwhx/Resident-Evil-4-Native-Port/releases/tag/nightly-20261130) (pre-release). Tested in an emulator only, not yet on a physical phone |
+| Android 32-bit | No current build |
+| iPhone / iPad | No current build |
+| Windows and Linux | No native build |
 
-Discs: the Debug prototype (G4BE08, Nov 2004) is the reference. USA and Europe retail discs are recognised by the launcher but are not supported by the native core yet.
+Discs: the native build needs the Debug prototype (G4BE08, Nov 2004). USA and Europe retail discs are not supported by it yet; the earlier 0.1.x builds, shared on the Discord, play them.
 
-## How to try it on iPhone
-
-1. Download the latest `.ipa` from the Releases page (when an iOS build marked as working is published).
-2. Sideload it (SideStore, AltStore, LiveContainer or Xcode).
-3. In the Files app, open the Nightjar folder and copy your disc images (`.iso`, `.gcm` or `.rvz`, disc 1 and disc 2).
-4. Start Nightjar. The first launch extracts the discs on your device.
-
-## Mods
-
-A mod manager (`.njmod`) exists. Support for mods made for the 2007 PC release and the 2014 UHD release is being built: texture and file mods first, through an importer that reads your own game folder. Models and animations come later.
+What works, known problems and how to install: see the [README](../README.md).
 
 ## Credits
 
