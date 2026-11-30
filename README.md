@@ -28,7 +28,7 @@
 <br>
 
 <p>
-  <a href="https://github.com/st4rwhx/Resident-Evil-4-Native-Port/releases/download/nightly-20261130-3/Nightjar-Native-Nightly-Android-arm64.apk"><img src="https://img.shields.io/badge/DOWNLOAD-Android%2064--bit%20APK-b3121b?style=for-the-badge&logo=android&logoColor=white" alt="Download for Android (64-bit)" height="38"></a>
+  <a href="https://github.com/st4rwhx/Resident-Evil-4-Native-Port/releases/download/nightly-20261201/Nightjar-Native-Nightly-Android-arm64.apk"><img src="https://img.shields.io/badge/DOWNLOAD-Android%2064--bit%20APK-b3121b?style=for-the-badge&logo=android&logoColor=white" alt="Download for Android (64-bit)" height="38"></a>
   <a href="https://github.com/st4rwhx/Resident-Evil-4-Native-Port/releases"><img src="https://img.shields.io/badge/ALL-releases-24292f?style=for-the-badge&logo=github&logoColor=white" alt="All releases" height="38"></a>
   <a href="#quick-start"><img src="https://img.shields.io/badge/HOW%20TO-install-444c56?style=for-the-badge" alt="How to install" height="38"></a>
 </p>
@@ -88,8 +88,8 @@ flowchart LR
 
 | Device | Download |
 |---|---|
-| **Android 64-bit** (arm64, Android 7.0+) | **[Nightjar-Native-Nightly-Android-arm64.apk](https://github.com/st4rwhx/Resident-Evil-4-Native-Port/releases/download/nightly-20261130-3/Nightjar-Native-Nightly-Android-arm64.apk)** · [release notes](https://github.com/st4rwhx/Resident-Evil-4-Native-Port/releases/tag/nightly-20261130-3) (2026-11-30, update 3) |
-| **Android 32-bit only** (old devices) | [Nightjar-Native-Nightly-Android-arm32.apk](https://github.com/st4rwhx/Resident-Evil-4-Native-Port/releases/download/nightly-20261130-3/Nightjar-Native-Nightly-Android-arm32.apk) · **not tested** |
+| **Android 64-bit** (arm64, Android 7.0+) | **[Nightjar-Native-Nightly-Android-arm64.apk](https://github.com/st4rwhx/Resident-Evil-4-Native-Port/releases/download/nightly-20261201/Nightjar-Native-Nightly-Android-arm64.apk)** · [release notes](https://github.com/st4rwhx/Resident-Evil-4-Native-Port/releases/tag/nightly-20261201) (2026-12-01) |
+| **Android 32-bit only** (old devices) | [Nightjar-Native-Nightly-Android-arm32.apk](https://github.com/st4rwhx/Resident-Evil-4-Native-Port/releases/download/nightly-20261201/Nightjar-Native-Nightly-Android-arm32.apk) · **not tested** |
 | iPhone / iPad | No current build (the older IPA is outdated) |
 | Windows / Linux | No native build yet |
 
@@ -305,6 +305,7 @@ All versions follow the strict **Bring Your Own Game (BYOG)** policy under the *
 
 | Version | Release Date | Platforms | Key Highlights & Milestones |
 |---|---|---|---|
+| [**Nightly 2026-12-01**](https://github.com/st4rwhx/Resident-Evil-4-Native-Port/releases/tag/nightly-20261201) | December 1, 2026 | Android 64-bit and 32-bit (32-bit untested) | Fixes a crash with Krauser when opening the attaché case or on a radio call (the same code is in updates 2 and 3), and the thick haze that covered the screen close to the camera. |
 | [**Nightly 2026-11-30, update 3**](https://github.com/st4rwhx/Resident-Evil-4-Native-Port/releases/tag/nightly-20261130-3) | November 30, 2026 | Android 64-bit and 32-bit (32-bit untested) | Cutscenes and radio calls now show the character you play (they were broken in update 2, whose notes wrongly said they worked; with Krauser the radio call could not be left). Krauser is now the story boss, with a shirtless and a T-shirt outfit. |
 | [**Nightly 2026-11-30, update 2**](https://github.com/st4rwhx/Resident-Evil-4-Native-Port/releases/tag/nightly-20261130-2) | November 30, 2026 | Android 64-bit and 32-bit (32-bit untested) | Fixes the crashes when opening the map and when pausing with the USA disc (the map is still empty with that disc). Krauser is back. HUNK shows the right name. 60 FPS by default. The 32-bit file refuses to run on a 64-bit phone. |
 | [**Nightly 2026-11-30**](https://github.com/st4rwhx/Resident-Evil-4-Native-Port/releases/tag/nightly-20261130) | November 30, 2026 | Android 64-bit | Fixes the crash at launch on 64-bit ARM phones, the first Ganado cutscene and the Wardrobe character change. |
@@ -381,10 +382,10 @@ Nightjar is under heavy development. What is verified today, and what is not:
 
 | Area | State |
 |---|---|
-| Debug prototype disc (G4BE08, Nov 2004) | The reference: code and data match. Last tried with the earlier 2026-11-30 build, in an emulator: new game, first village area, inventory and first Ganado cutscene with Leon, Ashley, HUNK and Wesker. Updates 2 and 3 have not been tried with this disc |
-| USA retail disc | **Not supported yet.** Update 3, in an emulator: new game, first village area, pause menu and map open without crashing, first Ganado cutscene with Krauser, and one radio call with Leon, Ashley, HUNK and Wesker. The same cutscene was seen with Leon, Ashley, HUNK, Wesker and Krauser on earlier builds of this work. **The map is empty** and some texts are wrong. The rest of the game is **not verified**: the native code comes from the Debug prototype, and retail discs differ in about one function in five |
+| Debug prototype disc (G4BE08, Nov 2004) | The reference: code and data match. Last tried with the earlier 2026-11-30 build, in an emulator: new game, first village area, inventory and first Ganado cutscene with Leon, Ashley, HUNK and Wesker. Updates 2 and 3 and the 2026-12-01 build have not been tried with this disc |
+| USA retail disc | **Not supported yet.** Nightly 2026-12-01, in an emulator, with Krauser: new game, pause menu, map and attaché case open and close without crashing, and the radio call with Hunnigan plays to the end (started by a test command); with Leon: new game, case, pause menu and map. On earlier builds of this work: the first Ganado cutscene with Leon, Ashley, HUNK, Wesker and Krauser, and a radio call with Leon, Ashley, HUNK and Wesker. **The map is empty** and some texts are wrong. The rest of the game is **not verified**: the native code comes from the Debug prototype, and retail discs differ in about one function in five |
 | Europe retail disc | Accepted by the launcher; native core support just added, **untested** |
-| Android | The most tested platform. The 64-bit build has been tested in an emulator, **not yet on a physical phone**; the 32-bit build of update 3 has not been run. Ada and Luis are hidden for now. A thick haze can cover the screen and lower the frame rate, and wide screens are not filled yet. There is no native Windows or Linux build yet |
+| Android | The most tested platform. The 64-bit build has been tested in an emulator, **not yet on a physical phone**; the 32-bit build of 2026-12-01 has not been run. Ada and Luis are hidden for now. Wide screens are not filled yet. There is no native Windows or Linux build yet |
 | iOS | Work in progress: the app starts, extracts the disc, shows the game and plays sound; menu input, inventory, laser/effects, 60 fps and character selection are known problems being fixed. The IPA attached to the nightly release is **outdated** and will be replaced |
 | Speed | Galaxy S5+ (power saving left on): about 17 fps measured on 23 Nov 2026; 30 fps is the target. Other devices: not measured yet |
 | Mods | `.njmod` manager exists; installing 2007 PC / 2014 UHD mods in the native core is being built (see FAQ) |
@@ -400,7 +401,7 @@ Nightjar is under heavy development. What is verified today, and what is not:
 
 **First, [download the right file](#download).** The steps below are for the native Android build. For a USA or Europe retail disc, use 0.1.9 from the [Discord](https://discord.gg/AXAzExECSv).
 
-1. Download **[the APK](https://github.com/st4rwhx/Resident-Evil-4-Native-Port/releases/download/nightly-20261130-3/Nightjar-Native-Nightly-Android-arm64.apk)** (no account needed).
+1. Download **[the APK](https://github.com/st4rwhx/Resident-Evil-4-Native-Port/releases/download/nightly-20261201/Nightjar-Native-Nightly-Android-arm64.apk)** (no account needed).
 2. Install it. Allow installing from this source when Android asks. If an earlier nightly is installed, install over it: **do not uninstall first**, that erases your data.
 3. On first launch, select your own GameCube disc image (`.iso`, `.gcm` or `.rvz`) with the file picker.
 4. The app extracts the data it needs into its private storage, then starts the game. Keep about **1.4 GB free per disc** (about 2.7 GB for both).
