@@ -9,7 +9,7 @@ body:
     id: build
     attributes:
       label: Build
-      description: Release name, for example nightly-20261130
+      description: Release name, for example nightly-20261130-2
     validations:
       required: true
   - type: input
