@@ -1,0 +1,45 @@
+name: Bug or crash report
+description: Report a crash, a freeze or a bug in a native build
+title: "[Bug] "
+body:
+  - type: markdown
+    attributes:
+      value: "**Never upload or link game files, disc images or ROMs.**"
+  - type: input
+    id: build
+    attributes:
+      label: Build
+      description: Release name, for example nightly-20261130
+    validations:
+      required: true
+  - type: input
+    id: device
+    attributes:
+      label: Device and Android version
+    validations:
+      required: true
+  - type: dropdown
+    id: disc
+    attributes:
+      label: Your disc
+      options: [USA, Europe, Debug prototype, I don't know]
+    validations:
+      required: true
+  - type: dropdown
+    id: when
+    attributes:
+      label: When does it happen?
+      options: [While extracting the disc, Right at launch, In the menus, In game, During a cutscene]
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What were you doing, and what happened?
+    validations:
+      required: true
+  - type: textarea
+    id: report
+    attributes:
+      label: Crash report text, if you have it
+      render: text
