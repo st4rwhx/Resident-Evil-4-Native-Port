@@ -15,20 +15,20 @@
 [![License: CC0-1.0](https://img.shields.io/badge/License-CC0_1.0-lightgrey.svg)](https://creativecommons.org/publicdomain/zero/1.0/)
 [![Discord](https://img.shields.io/badge/Discord-join-7289da?logo=discord&logoColor=white)](https://discord.gg/AXAzExECSv)
 [![Status](https://img.shields.io/badge/status-in%20development-orange.svg)](#status)
-[![Platforms: Android | iOS](https://img.shields.io/badge/Platforms-Android%20%7C%20iOS-blue.svg)]()
+[![Platforms: Android | iOS](https://img.shields.io/badge/Platforms-Android%20%7C%20iOS%20%7C%20Windows-blue.svg)]()
 [![Architecture: ARM32 | ARM64 | x86 | x86_64](https://img.shields.io/badge/Arch-ARM32%20%7C%20ARM64%20%7C%20x86%20%7C%20x86__64-orange.svg)]()
 [![Graphics: OpenGL ES](https://img.shields.io/badge/Graphics-OpenGL%20ES-green.svg)]()
 
 <br>
 
-| Android (ARM32 / ARM64) | Apple iOS (OpenGL ES) | PC (0.1.x engine builds, Discord) |
+| Android (ARM32 / ARM64) | Apple iOS (OpenGL ES) | PC (native Windows preview; 0.1.x builds on Discord) |
 |:---:|:---:|:---:|
 | <img src="images/platform_android.png" width="220" alt="Nightjar Android"/> | <img src="images/platform_ios.png" width="220" alt="Nightjar iOS"/> | <img src="images/platform_pc.png" width="220" alt="Nightjar PC"/> |
 
 <br>
 
 <p>
-  <a href="https://github.com/st4rwhx/Resident-Evil-4-Native-Port/releases/download/nightly-20261201-2/Nightjar-Native-Nightly-Android-arm64.apk"><img src="https://img.shields.io/badge/DOWNLOAD-Android%2064--bit%20APK-b3121b?style=for-the-badge&logo=android&logoColor=white" alt="Download for Android (64-bit)" height="38"></a>
+  <a href="https://github.com/st4rwhx/Resident-Evil-4-Native-Port/releases/latest/download/Nightjar-Native-Nightly-Android-arm64.apk"><img src="https://img.shields.io/badge/DOWNLOAD-Android%2064--bit%20APK-b3121b?style=for-the-badge&logo=android&logoColor=white" alt="Download for Android (64-bit)" height="38"></a>
   <a href="https://github.com/st4rwhx/Resident-Evil-4-Native-Port/releases"><img src="https://img.shields.io/badge/ALL-releases-24292f?style=for-the-badge&logo=github&logoColor=white" alt="All releases" height="38"></a>
   <a href="#quick-start"><img src="https://img.shields.io/badge/HOW%20TO-install-444c56?style=for-the-badge" alt="How to install" height="38"></a>
 </p>
@@ -59,7 +59,7 @@
 
 ---
 
-**Nightjar** is a native source port and standalone C++ engine runtime for **Resident Evil 4 (Nintendo GameCube, G4BE08 / G4BP08)**, built on a complete decompilation of the game, targeting **Android** and **iOS**. There is no native Windows or Linux build yet: the earlier 0.1.x engine builds for PC are shared on the Discord. See the status table below for what works today on each platform.
+**Nightjar** is a native source port and standalone C++ engine runtime for **Resident Evil 4 (Nintendo GameCube, G4BE08 / G4BP08)**, built on a complete decompilation of the game, targeting **Android** and **iOS**. A first native Windows build is available as a preview; there is no Linux build yet. The earlier 0.1.x engine builds for PC are shared on the Discord. See the status table below for what works today on each platform.
 
 **There is no emulator and no JIT.** The game code was decompiled from the GameCube PowerPC binary (a shared effort, see Credits) and is recompiled into native machine instructions (AArch64, ARMv7-A, x86_64, x86) executing directly on the host. GameCube hardware subsystems (GX graphics, AX audio DSP, DVD, OS, Pad) are re-implemented on top of modern platform APIs (OpenGL ES 3.0 / OpenGL 3.3 / OpenSL ES / AudioUnit / SDL2).
 
@@ -74,7 +74,8 @@ flowchart LR
     A -->|Debug prototype G4BE08| C{Which device?}
     C -->|Android 64-bit| D["Download the<br/>arm64 APK below"]
     C -->|Android 32-bit only| F["arm32 APK below<br/>(untested)"]
-    C -->|iPhone, PC| E["No current<br/>native build"]
+    C -->|Windows 64-bit| G["Windows zip below<br/>(preview)"]
+    C -->|iPhone| E["iOS IPA below<br/>(not tried on an iPhone yet)"]
 ```
 
 **1. Which disc do you have?**
@@ -88,10 +89,10 @@ flowchart LR
 
 | Device | Download |
 |---|---|
-| **Android 64-bit** (arm64, Android 7.0+) | **[Nightjar-Native-Nightly-Android-arm64.apk](https://github.com/st4rwhx/Resident-Evil-4-Native-Port/releases/download/nightly-20261201-2/Nightjar-Native-Nightly-Android-arm64.apk)** · [release notes](https://github.com/st4rwhx/Resident-Evil-4-Native-Port/releases/tag/nightly-20261201-2) (2026-12-01 #2) |
-| **Android 32-bit only** (old devices) | [Nightjar-Native-Nightly-Android-arm32.apk](https://github.com/st4rwhx/Resident-Evil-4-Native-Port/releases/download/nightly-20261201-2/Nightjar-Native-Nightly-Android-arm32.apk) · run once on a Galaxy S5+ (slow) |
-| iPhone / iPad | No current build (the older IPA is outdated) |
-| **Windows 10 / 11, 64-bit** (preview) | [Nightjar-Native-Nightly-Windows-x64.zip](https://github.com/st4rwhx/Resident-Evil-4-Native-Port/releases/download/nightly-20261201-2/Nightjar-Native-Nightly-Windows-x64.zip) · first native build, tried on one PC: read the release notes |
+| **Android 64-bit** (arm64, Android 7.0+) | **[Nightjar-Native-Nightly-Android-arm64.apk](https://github.com/st4rwhx/Resident-Evil-4-Native-Port/releases/latest/download/Nightjar-Native-Nightly-Android-arm64.apk)** · [release notes](https://github.com/st4rwhx/Resident-Evil-4-Native-Port/releases/latest) (latest build) |
+| **Android 32-bit only** (old devices) | [Nightjar-Native-Nightly-Android-arm32.apk](https://github.com/st4rwhx/Resident-Evil-4-Native-Port/releases/latest/download/Nightjar-Native-Nightly-Android-arm32.apk) · run once on a Galaxy S5+ (slow) |
+| iPhone / iPad (iOS 16+, sideload) | [Nightjar-Native-Nightly-iOS.ipa](https://github.com/st4rwhx/Resident-Evil-4-Native-Port/releases/latest/download/Nightjar-Native-Nightly-iOS.ipa) · built from the current sources, **not tried on an iPhone yet** (see the status table) |
+| **Windows 10 / 11, 64-bit** (preview) | [Nightjar-Native-Nightly-Windows-x64.zip](https://github.com/st4rwhx/Resident-Evil-4-Native-Port/releases/latest/download/Nightjar-Native-Nightly-Windows-x64.zip) · first native build, tried on one PC: read the release notes |
 | Linux | No native build yet |
 
 Why two tracks: the native core in this repository is built from the Debug prototype. With USA and Europe retail discs it is **not supported yet**: with the 2026-11-30 builds, only the beginning of the game has been tried with the USA disc, in an emulator. The 0.1.9 builds do play USA and Europe discs, but they contain game code translated from the retail discs, so they are closed and are **not hosted on GitHub**: that is why they stay on the Discord. They will not be updated while the native core catches up. Nothing from the game is shipped in this repository: you always bring your own disc.
@@ -100,7 +101,7 @@ Why two tracks: the native core in this repository is built from the Debug proto
 > **Do not install the 32-bit file on a 64-bit phone: the game breaks there.** Almost every phone from the last several years is 64-bit. The new 32-bit file shows a warning and stops on such a phone; older 32-bit files do not.
 
 > [!NOTE]
-> The current build is a **Pre-release**. On the Releases page, the older `nightly` release still shows the **Latest** label: it is not the newest one.
+> The newest build always carries the **Latest** label on the Releases page, and the download links on this page always point to it. From 0.2.0 (build 2026-12-01 #4) on, the app also tells you at launch when a newer build is out and opens its download page.
 
 ---
 
@@ -152,7 +153,7 @@ The reference is always the real game, as run by Dolphin. A comparison harness r
 
 When Capcom released *Resident Evil 4 Ultimate HD Edition* on PC in 2014, several critical GameCube visual systems were notoriously broken: water reflection shaders were disabled, volumetric night fog was replaced with flat grey overlays, and character specular lighting was degraded.
 
-Nightjar renders the **original GameCube graphics pipeline at full 4K / UHD resolution**, restoring the true gothic atmosphere intended by the original creators:
+Nightjar renders the original GameCube graphics pipeline at high internal resolutions, keeping the atmosphere of the original (captures from the 0.1.x builds):
 
 <div align="center">
 
@@ -190,13 +191,13 @@ Unlike emulator widescreen FOV hacks that cause object popping, broken culling o
 </div>
 
 ### 2. 16x Anisotropic Filtering & Runtime HD Texture Injection
-Nightjar replaces bilinear texture downsampling with full 16x anisotropic filtering, keeping distant architectural surfaces crystal clear. An integrated texture replacement engine loads modern high-definition texture packs on the fly by Redump hash (0.1.x engine builds; texture packs in the native core are not wired yet):
+Nightjar replaces bilinear texture downsampling with full 16x anisotropic filtering, keeping distant surfaces sharper. An integrated texture replacement engine loads modern high-definition texture packs on the fly by Redump hash (0.1.x engine builds; texture packs in the native core are not wired yet):
 
 <div align="center">
 
 ![Castle 16x Anisotropic Filtering](images/anisotropic_filtering_castle.png)
 
-*Castle corridor rendered in 1080p with 16x anisotropic filtering, eliminating all distance blur on stone pavements.*
+*Castle corridor rendered in 1080p with 16x anisotropic filtering, reducing distance blur on stone pavements.*
 
 <br>
 
@@ -294,7 +295,7 @@ To demonstrate real-world performance, stability, and zero-emulation execution, 
 | **Minimum Hardware** | Modern high-end multi-core CPU and dedicated GPU | **Developed and profiled on a 2014 Galaxy S5 (ARM32); 30 FPS is the target, measured scene by scene** |
 | **Thermal Budget** | High CPU/GPU load on weak hosts | **Design target ~16 Mcycles/frame; measured today about 49 (game) + 74 (render) on the S5+** |
 | **Door Transitions** | Disc-streaming delays at doors | **No disc streaming at doors (0.1.x builds)** |
-| **Input System** | Generic touch overlay mapping | **Context-aware adaptive HUD + Gamepad Force Feedback** |
+| **Input System** | Generic touch overlay mapping | **Context-aware adaptive touch HUD and gamepads (rumble not verified in the native core)** |
 | **Display Support** | 4:3 pillarbox or stretched widescreen | **True native anamorphic 16:9 widescreen expansion** |
 | **Audio Pipeline** | Emulated DSP LLE/HLE threads | **Multi-threaded native AX mixer with ADPCM decoding** |
 
@@ -302,10 +303,12 @@ To demonstrate real-world performance, stability, and zero-emulation execution, 
 
 ## 📦 Version History & Milestones
 
-All versions follow the strict **Bring Your Own Game (BYOG)** policy under the **CC0 1.0 Universal** public domain dedication. Git tags are cryptographically anchored in the commit history; pre-compiled binaries are verified and shared with the community via our official Discord.
+All versions follow the strict **Bring Your Own Game (BYOG)** policy under the **CC0 1.0 Universal** public domain dedication. Native builds are published on the [Releases page](https://github.com/st4rwhx/Resident-Evil-4-Native-Port/releases) with a `SHA256SUMS.txt` file; the closed 0.1.x builds are shared on the Discord.
 
 | Version | Release Date | Platforms | Key Highlights & Milestones |
 |---|---|---|---|
+| [**0.2.0 (nightly 2026-12-01 #4)**](https://github.com/st4rwhx/Resident-Evil-4-Native-Port/releases/tag/nightly-20261201-4) | December 1, 2026 | Android 64-bit and 32-bit, iOS (not tried on an iPhone yet), Windows 64-bit (same file as #2) | The app now tells you at launch when a newer build is out and opens its download page on GitHub. Bug reports show the exact source version. Includes the fixes of #3, now also in the 32-bit file. |
+| [**Nightly 2026-12-01 #3**](https://github.com/st4rwhx/Resident-Evil-4-Native-Port/releases/tag/nightly-20261201-3) | December 1, 2026 | Android 64-bit | Fixes Leon flickering and the ground not being drawn on some phones with a Mali GPU (reproduced and checked in an emulator, not yet on a Mali phone), and Leon sometimes invisible from launch on 64-bit Android. |
 | [**Nightly 2026-12-01 #2**](https://github.com/st4rwhx/Resident-Evil-4-Native-Port/releases/tag/nightly-20261201-2) | December 1, 2026 | Android 64-bit and 32-bit, Windows 64-bit (preview) | First native Windows build. Fixes stuttering sound on Android (measured in an emulator, not judged by ear), Krauser's invisible bow, and part of the radio picture on the USA disc. |
 | [**Nightly 2026-12-01**](https://github.com/st4rwhx/Resident-Evil-4-Native-Port/releases/tag/nightly-20261201) | December 1, 2026 | Android 64-bit and 32-bit (32-bit untested) | Fixes a crash with Krauser when opening the attaché case or on a radio call (the same code is in updates 2 and 3), and the thick haze that covered the screen close to the camera. |
 | [**Nightly 2026-11-30, update 3**](https://github.com/st4rwhx/Resident-Evil-4-Native-Port/releases/tag/nightly-20261130-3) | November 30, 2026 | Android 64-bit and 32-bit (32-bit untested) | Cutscenes and radio calls now show the character you play (they were broken in update 2, whose notes wrongly said they worked; with Krauser the radio call could not be left). Krauser is now the story boss, with a shirtless and a T-shirt outfit. |
@@ -320,7 +323,7 @@ All versions follow the strict **Bring Your Own Game (BYOG)** policy under the *
 | [**v0.1.0**](https://github.com/st4rwhx/Resident-Evil-4-Native-Port/tree/v0.1.0) | October 12, 2026 | Windows (x86_64) | **Initial Public Milestone**: First byte-matching native PowerPC execution on bare metal, custom GX-to-OpenGL 3.3 renderer, software AX mixer. |
 
 > [!TIP]
-> Verified release checksums (SHA-256) and standalone APK/ZIP downloads are available on our **[Official Discord Server](https://discord.gg/AXAzExECSv)** in `#builds`.
+> Each native release includes a `SHA256SUMS.txt` file to check your download. The 0.1.x builds are on the **[Discord server](https://discord.gg/AXAzExECSv)** in `#builds`.
 
 ---
 
@@ -328,9 +331,9 @@ All versions follow the strict **Bring Your Own Game (BYOG)** policy under the *
 
 | Platform | Architecture | Status | Graphics Backend | Audio Backend | Input Methods |
 |---|---|---|---|---|---|
-| **Android** | `arm64-v8a` (64-bit ARM) | Current build 2026-12-01 #2 (tested in an emulator) | OpenGL ES 3.0 | OpenSL ES | Dynamic Touch HUD, Bluetooth Gamepads
-| **Android** | `armeabi-v7a` (32-bit ARM) | Current build 2026-12-01 #2, run once on a Galaxy S5+ (Android 9, debug disc): playable, about 12 fps in the first village area | OpenGL ES 3.0 | OpenSL ES | Dynamic Touch HUD, USB/OTG Gamepads |
-| **iOS** | `arm64` (iOS 16+) | **Work in progress**: boots, shows the game and plays sound; menu input, inventory, laser/effects and character selection are being fixed. Sideload only | OpenGL ES (EAGL) | AudioUnit | Touch overlay |
+| **Android** | `arm64-v8a` (64-bit ARM) | Latest build (tested in an emulator; used by players on their phones) | OpenGL ES 3.0 | OpenSL ES | Dynamic Touch HUD, Bluetooth Gamepads
+| **Android** | `armeabi-v7a` (32-bit ARM) | Latest build; the 2026-12-01 #2 file was run once on a Galaxy S5+ (Android 9, debug disc): playable, about 12 fps in the first village area | OpenGL ES 3.0 | OpenSL ES | Dynamic Touch HUD, USB/OTG Gamepads |
+| **iOS** | `arm64` (iOS 16+) | **Work in progress**: boots, shows the game and plays sound; menu input, inventory, laser/effects and character selection are being fixed. Sideload only. The IPA of the latest build has not been tried on an iPhone yet | OpenGL ES (EAGL) | AudioUnit | Touch overlay |
 | **Windows** | `x86_64` | **First native preview** (2026-12-01 #2), tried on one PC with the USA discs: about 30 fps in the first village area. Saving, real controllers and mouse aiming are untested | OpenGL 3.3 | SDL2 | Keyboard and mouse, gamepads (untested) |
 | **Linux** | `x86_64` | **No build yet.** Not tried, not tested | n/a | n/a | n/a |
 
@@ -371,7 +374,7 @@ Resident-Evil-4-Native-Port/
 3. **Multi-Threaded Audio Architecture (`port/audio_port.cpp`)**:
    - Replaces the GameCube Macronix DSP with an asynchronous, multi-threaded native software mixer.
    - High-performance decoding of GameCube 4-bit ADPCM audio streams directly in C++.
-   - Full support for original stereo separation and Dolby Pro Logic II surround sound downmixing.
+   - Stereo output as on the console; the Dolby Pro Logic II surround mode has not been verified.
 
 ---
 
@@ -387,8 +390,8 @@ Nightjar is under heavy development. What is verified today, and what is not:
 | Debug prototype disc (G4BE08, Nov 2004) | The reference: code and data match. Last tried with the earlier 2026-11-30 build, in an emulator: new game, first village area, inventory and first Ganado cutscene with Leon, Ashley, HUNK and Wesker. The 2026-12-01 #2 32-bit build was tried once with this disc on a Galaxy S5+: new game, attaché case, pause menu, map, aiming and one shot. The 64-bit and Windows builds of 2026-12-01 have not been tried with it |
 | USA retail disc | **Not supported yet.** Nightly 2026-12-01 #2, in an emulator, with Krauser: new game, pause menu, map and attaché case open and close without crashing, and the radio call with Hunnigan plays to the end (started by a test command); with Leon: new game, case, pause menu and map. The Windows preview was tried with the USA discs on one PC (new game, walking, inventory). On earlier builds of this work: the first Ganado cutscene with Leon, Ashley, HUNK, Wesker and Krauser, and a radio call with Leon, Ashley, HUNK and Wesker. **The map is empty** and some texts are wrong. The rest of the game is **not verified**: the native code comes from the Debug prototype, and retail discs differ in about one function in five |
 | Europe retail disc | Accepted by the launcher; native core support just added, **untested** |
-| Android | The most tested platform. The 64-bit build has been tested in an emulator, **not yet on a physical phone**; the 32-bit build of 2026-12-01 #2 has been run once on a Galaxy S5+. Ada and Luis are hidden for now. Wide screens are not filled yet. There is no native Linux build yet; the Windows 64-bit build is a first preview |
-| iOS | Work in progress: the app starts, extracts the disc, shows the game and plays sound; menu input, inventory, laser/effects, 60 fps and character selection are known problems being fixed. The IPA attached to the nightly release is **outdated** and will be replaced |
+| Android | The most tested platform. Players use the 64-bit build on their phones; our own tests of it are in an emulator. On some phones with a Mali GPU, Leon and the ground were not drawn: fixed in 2026-12-01 #3 (checked in an emulator, waiting for player confirmation); the 32-bit build of 2026-12-01 #2 has been run once on a Galaxy S5+. Ada and Luis are hidden for now. Wide screens are not filled yet. There is no native Linux build yet; the Windows 64-bit build is a first preview |
+| iOS | Work in progress: the app starts, extracts the disc, shows the game and plays sound; menu input, inventory, laser/effects, 60 fps and character selection are known problems being fixed. An IPA built from the current sources is attached to the latest release; it has **not been tried on an iPhone yet** |
 | Speed | Galaxy S5+: about 12 fps with the 2026-12-01 #2 32-bit build (first village area, debug disc); about 17 fps was measured on 23 Nov 2026 with an earlier build, in conditions we have not reproduced. Windows preview: about 30 fps on one PC (GeForce GTX 1660 Ti). 30 fps is the target. Other devices: not measured yet |
 | Mods | `.njmod` manager exists; installing 2007 PC / 2014 UHD mods in the native core is being built (see FAQ) |
 
@@ -403,11 +406,11 @@ Nightjar is under heavy development. What is verified today, and what is not:
 
 **First, [download the right file](#download).** The steps below are for the native Android build. For a USA or Europe retail disc, use 0.1.9 from the [Discord](https://discord.gg/AXAzExECSv).
 
-1. Download **[the APK](https://github.com/st4rwhx/Resident-Evil-4-Native-Port/releases/download/nightly-20261201-2/Nightjar-Native-Nightly-Android-arm64.apk)** (no account needed).
+1. Download **[the APK](https://github.com/st4rwhx/Resident-Evil-4-Native-Port/releases/latest/download/Nightjar-Native-Nightly-Android-arm64.apk)** (no account needed).
 2. Install it. Allow installing from this source when Android asks. If an earlier nightly is installed, install over it: **do not uninstall first**, that erases your data.
 3. On first launch, select your own GameCube disc image (`.iso`, `.gcm` or `.rvz`) with the file picker.
 4. The app extracts the data it needs into its private storage, then starts the game. Keep about **1.4 GB free per disc** (about 2.7 GB for both).
-5. If it crashes, open an [issue](https://github.com/st4rwhx/Resident-Evil-4-Native-Port/issues) and say your device, the build, your disc and what you were doing.
+5. If something goes wrong, open the gear menu, then **Report > Share**, and paste the report into an [issue](https://github.com/st4rwhx/Resident-Evil-4-Native-Port/issues) with what you were doing. The report already says your device, GPU, build and disc.
 
 Help and bug reports: [issues](https://github.com/st4rwhx/Resident-Evil-4-Native-Port/issues) or the optional [Discord](https://discord.gg/AXAzExECSv). No sign-in is required to play.
 
@@ -429,9 +432,9 @@ cd Resident-Evil-4-Native-Port
 # 2. Android (ARM32), from this clone to an APK: follow BUILDING.md section 2.1
 #    (engine, game code, final link, APK; checked on Windows with the NDK r26d, 24 Nov 2026)
 
-# 4. iOS (arm64): see BUILDING.md, section 4 (macOS and Xcode toolchain, not a one-command build yet)
+# 3. iOS (arm64): see BUILDING.md, section 4 (macOS and Xcode toolchain, not a one-command build yet)
 
-# 5. Verify Decompilation Accuracy
+# 4. Verify Decompilation Accuracy
 python3 configure.py && ninja
 ```
 

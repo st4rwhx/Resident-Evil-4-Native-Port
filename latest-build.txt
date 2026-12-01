@@ -1,0 +1,5 @@
+tag=nightly-20261201-4
+url=https://github.com/st4rwhx/Resident-Evil-4-Native-Port/releases/tag/nightly-20261201-4
+android-arm64=52
+android-arm32=52
+ios=52
