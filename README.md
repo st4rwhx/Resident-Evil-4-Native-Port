@@ -28,7 +28,7 @@
 <br>
 
 <p>
-  <a href="https://github.com/st4rwhx/Resident-Evil-4-Native-Port/releases/download/nightly-20261201/Nightjar-Native-Nightly-Android-arm64.apk"><img src="https://img.shields.io/badge/DOWNLOAD-Android%2064--bit%20APK-b3121b?style=for-the-badge&logo=android&logoColor=white" alt="Download for Android (64-bit)" height="38"></a>
+  <a href="https://github.com/st4rwhx/Resident-Evil-4-Native-Port/releases/download/nightly-20261201-2/Nightjar-Native-Nightly-Android-arm64.apk"><img src="https://img.shields.io/badge/DOWNLOAD-Android%2064--bit%20APK-b3121b?style=for-the-badge&logo=android&logoColor=white" alt="Download for Android (64-bit)" height="38"></a>
   <a href="https://github.com/st4rwhx/Resident-Evil-4-Native-Port/releases"><img src="https://img.shields.io/badge/ALL-releases-24292f?style=for-the-badge&logo=github&logoColor=white" alt="All releases" height="38"></a>
   <a href="#quick-start"><img src="https://img.shields.io/badge/HOW%20TO-install-444c56?style=for-the-badge" alt="How to install" height="38"></a>
 </p>
@@ -88,10 +88,11 @@ flowchart LR
 
 | Device | Download |
 |---|---|
-| **Android 64-bit** (arm64, Android 7.0+) | **[Nightjar-Native-Nightly-Android-arm64.apk](https://github.com/st4rwhx/Resident-Evil-4-Native-Port/releases/download/nightly-20261201/Nightjar-Native-Nightly-Android-arm64.apk)** · [release notes](https://github.com/st4rwhx/Resident-Evil-4-Native-Port/releases/tag/nightly-20261201) (2026-12-01) |
-| **Android 32-bit only** (old devices) | [Nightjar-Native-Nightly-Android-arm32.apk](https://github.com/st4rwhx/Resident-Evil-4-Native-Port/releases/download/nightly-20261201/Nightjar-Native-Nightly-Android-arm32.apk) · **not tested** |
+| **Android 64-bit** (arm64, Android 7.0+) | **[Nightjar-Native-Nightly-Android-arm64.apk](https://github.com/st4rwhx/Resident-Evil-4-Native-Port/releases/download/nightly-20261201-2/Nightjar-Native-Nightly-Android-arm64.apk)** · [release notes](https://github.com/st4rwhx/Resident-Evil-4-Native-Port/releases/tag/nightly-20261201-2) (2026-12-01 #2) |
+| **Android 32-bit only** (old devices) | [Nightjar-Native-Nightly-Android-arm32.apk](https://github.com/st4rwhx/Resident-Evil-4-Native-Port/releases/download/nightly-20261201-2/Nightjar-Native-Nightly-Android-arm32.apk) · run once on a Galaxy S5+ (slow) |
 | iPhone / iPad | No current build (the older IPA is outdated) |
-| Windows / Linux | No native build yet |
+| **Windows 10 / 11, 64-bit** (preview) | [Nightjar-Native-Nightly-Windows-x64.zip](https://github.com/st4rwhx/Resident-Evil-4-Native-Port/releases/download/nightly-20261201-2/Nightjar-Native-Nightly-Windows-x64.zip) · first native build, tried on one PC: read the release notes |
+| Linux | No native build yet |
 
 Why two tracks: the native core in this repository is built from the Debug prototype. With USA and Europe retail discs it is **not supported yet**: with the 2026-11-30 builds, only the beginning of the game has been tried with the USA disc, in an emulator. The 0.1.9 builds do play USA and Europe discs, but they contain game code translated from the retail discs, so they are closed and are **not hosted on GitHub**: that is why they stay on the Discord. They will not be updated while the native core catches up. Nothing from the game is shipped in this repository: you always bring your own disc.
 
@@ -305,6 +306,7 @@ All versions follow the strict **Bring Your Own Game (BYOG)** policy under the *
 
 | Version | Release Date | Platforms | Key Highlights & Milestones |
 |---|---|---|---|
+| [**Nightly 2026-12-01 #2**](https://github.com/st4rwhx/Resident-Evil-4-Native-Port/releases/tag/nightly-20261201-2) | December 1, 2026 | Android 64-bit and 32-bit, Windows 64-bit (preview) | First native Windows build. Fixes stuttering sound on Android (measured in an emulator, not judged by ear), Krauser's invisible bow, and part of the radio picture on the USA disc. |
 | [**Nightly 2026-12-01**](https://github.com/st4rwhx/Resident-Evil-4-Native-Port/releases/tag/nightly-20261201) | December 1, 2026 | Android 64-bit and 32-bit (32-bit untested) | Fixes a crash with Krauser when opening the attaché case or on a radio call (the same code is in updates 2 and 3), and the thick haze that covered the screen close to the camera. |
 | [**Nightly 2026-11-30, update 3**](https://github.com/st4rwhx/Resident-Evil-4-Native-Port/releases/tag/nightly-20261130-3) | November 30, 2026 | Android 64-bit and 32-bit (32-bit untested) | Cutscenes and radio calls now show the character you play (they were broken in update 2, whose notes wrongly said they worked; with Krauser the radio call could not be left). Krauser is now the story boss, with a shirtless and a T-shirt outfit. |
 | [**Nightly 2026-11-30, update 2**](https://github.com/st4rwhx/Resident-Evil-4-Native-Port/releases/tag/nightly-20261130-2) | November 30, 2026 | Android 64-bit and 32-bit (32-bit untested) | Fixes the crashes when opening the map and when pausing with the USA disc (the map is still empty with that disc). Krauser is back. HUNK shows the right name. 60 FPS by default. The 32-bit file refuses to run on a 64-bit phone. |
@@ -326,10 +328,10 @@ All versions follow the strict **Bring Your Own Game (BYOG)** policy under the *
 
 | Platform | Architecture | Status | Graphics Backend | Audio Backend | Input Methods |
 |---|---|---|---|---|---|
-| **Android** | `arm64-v8a` (64-bit ARM) | Current build 2026-11-30, update 2 (tested in an emulator) | OpenGL ES 3.0 | OpenSL ES | Dynamic Touch HUD, Bluetooth Gamepads
-| **Android** | `armeabi-v7a` (32-bit ARM) | Current build 2026-11-30, update 2, **not tested**. Reference device: Galaxy S5+, about 17 fps measured on 23 Nov 2026 with an earlier build | OpenGL ES 3.0 | OpenSL ES | Dynamic Touch HUD, USB/OTG Gamepads |
+| **Android** | `arm64-v8a` (64-bit ARM) | Current build 2026-12-01 #2 (tested in an emulator) | OpenGL ES 3.0 | OpenSL ES | Dynamic Touch HUD, Bluetooth Gamepads
+| **Android** | `armeabi-v7a` (32-bit ARM) | Current build 2026-12-01 #2, run once on a Galaxy S5+ (Android 9, debug disc): playable, about 12 fps in the first village area | OpenGL ES 3.0 | OpenSL ES | Dynamic Touch HUD, USB/OTG Gamepads |
 | **iOS** | `arm64` (iOS 16+) | **Work in progress**: boots, shows the game and plays sound; menu input, inventory, laser/effects and character selection are being fixed. Sideload only | OpenGL ES (EAGL) | AudioUnit | Touch overlay |
-| **Windows** | `x86_64` | **No native build yet.** The 0.1.x engine builds (Discord) are a different, earlier engine; the zip on Releases is being replaced | n/a | n/a | n/a |
+| **Windows** | `x86_64` | **First native preview** (2026-12-01 #2), tried on one PC with the USA discs: about 30 fps in the first village area. Saving, real controllers and mouse aiming are untested | OpenGL 3.3 | SDL2 | Keyboard and mouse, gamepads (untested) |
 | **Linux** | `x86_64` | **No build yet.** Not tried, not tested | n/a | n/a | n/a |
 
 ---
@@ -382,12 +384,12 @@ Nightjar is under heavy development. What is verified today, and what is not:
 
 | Area | State |
 |---|---|
-| Debug prototype disc (G4BE08, Nov 2004) | The reference: code and data match. Last tried with the earlier 2026-11-30 build, in an emulator: new game, first village area, inventory and first Ganado cutscene with Leon, Ashley, HUNK and Wesker. Updates 2 and 3 and the 2026-12-01 build have not been tried with this disc |
-| USA retail disc | **Not supported yet.** Nightly 2026-12-01, in an emulator, with Krauser: new game, pause menu, map and attaché case open and close without crashing, and the radio call with Hunnigan plays to the end (started by a test command); with Leon: new game, case, pause menu and map. On earlier builds of this work: the first Ganado cutscene with Leon, Ashley, HUNK, Wesker and Krauser, and a radio call with Leon, Ashley, HUNK and Wesker. **The map is empty** and some texts are wrong. The rest of the game is **not verified**: the native code comes from the Debug prototype, and retail discs differ in about one function in five |
+| Debug prototype disc (G4BE08, Nov 2004) | The reference: code and data match. Last tried with the earlier 2026-11-30 build, in an emulator: new game, first village area, inventory and first Ganado cutscene with Leon, Ashley, HUNK and Wesker. The 2026-12-01 #2 32-bit build was tried once with this disc on a Galaxy S5+: new game, attaché case, pause menu, map, aiming and one shot. The 64-bit and Windows builds of 2026-12-01 have not been tried with it |
+| USA retail disc | **Not supported yet.** Nightly 2026-12-01 #2, in an emulator, with Krauser: new game, pause menu, map and attaché case open and close without crashing, and the radio call with Hunnigan plays to the end (started by a test command); with Leon: new game, case, pause menu and map. The Windows preview was tried with the USA discs on one PC (new game, walking, inventory). On earlier builds of this work: the first Ganado cutscene with Leon, Ashley, HUNK, Wesker and Krauser, and a radio call with Leon, Ashley, HUNK and Wesker. **The map is empty** and some texts are wrong. The rest of the game is **not verified**: the native code comes from the Debug prototype, and retail discs differ in about one function in five |
 | Europe retail disc | Accepted by the launcher; native core support just added, **untested** |
-| Android | The most tested platform. The 64-bit build has been tested in an emulator, **not yet on a physical phone**; the 32-bit build of 2026-12-01 has not been run. Ada and Luis are hidden for now. Wide screens are not filled yet. There is no native Windows or Linux build yet |
+| Android | The most tested platform. The 64-bit build has been tested in an emulator, **not yet on a physical phone**; the 32-bit build of 2026-12-01 #2 has been run once on a Galaxy S5+. Ada and Luis are hidden for now. Wide screens are not filled yet. There is no native Linux build yet; the Windows 64-bit build is a first preview |
 | iOS | Work in progress: the app starts, extracts the disc, shows the game and plays sound; menu input, inventory, laser/effects, 60 fps and character selection are known problems being fixed. The IPA attached to the nightly release is **outdated** and will be replaced |
-| Speed | Galaxy S5+ (power saving left on): about 17 fps measured on 23 Nov 2026; 30 fps is the target. Other devices: not measured yet |
+| Speed | Galaxy S5+: about 12 fps with the 2026-12-01 #2 32-bit build (first village area, debug disc); about 17 fps was measured on 23 Nov 2026 with an earlier build, in conditions we have not reproduced. Windows preview: about 30 fps on one PC (GeForce GTX 1660 Ti). 30 fps is the target. Other devices: not measured yet |
 | Mods | `.njmod` manager exists; installing 2007 PC / 2014 UHD mods in the native core is being built (see FAQ) |
 
 **About the history.** The development of this project took place between September and November 2026. For publication, the commit history of this repository was rebuilt as a single clean line, so the commit dates shown here do not reflect when the work was actually done. The release dates in the version table are the real ones.
@@ -401,7 +403,7 @@ Nightjar is under heavy development. What is verified today, and what is not:
 
 **First, [download the right file](#download).** The steps below are for the native Android build. For a USA or Europe retail disc, use 0.1.9 from the [Discord](https://discord.gg/AXAzExECSv).
 
-1. Download **[the APK](https://github.com/st4rwhx/Resident-Evil-4-Native-Port/releases/download/nightly-20261201/Nightjar-Native-Nightly-Android-arm64.apk)** (no account needed).
+1. Download **[the APK](https://github.com/st4rwhx/Resident-Evil-4-Native-Port/releases/download/nightly-20261201-2/Nightjar-Native-Nightly-Android-arm64.apk)** (no account needed).
 2. Install it. Allow installing from this source when Android asks. If an earlier nightly is installed, install over it: **do not uninstall first**, that erases your data.
 3. On first launch, select your own GameCube disc image (`.iso`, `.gcm` or `.rvz`) with the file picker.
 4. The app extracts the data it needs into its private storage, then starts the game. Keep about **1.4 GB free per disc** (about 2.7 GB for both).

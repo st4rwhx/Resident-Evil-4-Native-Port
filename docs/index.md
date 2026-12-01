@@ -13,7 +13,7 @@ description: "Nightjar is an experimental open source port of Resident Evil 4 (G
 
 | Platform | State |
 |---|---|
-| Android 64-bit (arm64) | Current build: [nightly 2026-12-01](https://github.com/st4rwhx/Resident-Evil-4-Native-Port/releases/tag/nightly-20261201) (pre-release). Tested in an emulator only, not yet on a physical phone |
+| Android 64-bit (arm64) | Current build: [nightly 2026-12-01 #2](https://github.com/st4rwhx/Resident-Evil-4-Native-Port/releases/tag/nightly-20261201-2) (pre-release). Tested in an emulator only, not yet on a physical phone |
 | Android 32-bit | Same release, **not tested**. For 32-bit-only devices: do not install it on a 64-bit phone |
 | iPhone / iPad | No current build |
 | Windows and Linux | No native build |
