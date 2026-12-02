@@ -9,7 +9,7 @@ body:
     id: build
     attributes:
       label: Build
-      description: Release name, for example nightly-20261201-4 (the report below also identifies the exact build)
+      description: Release name, for example nightly-20261202-1 (the report below also identifies the exact build)
     validations:
       required: true
   - type: input
