@@ -75,7 +75,7 @@ flowchart LR
     A{Which disc do you own?} -->|USA or Europe retail| B["Nightjar 0.1.9 on Discord<br/>to play"]
     A -->|Debug prototype G4BE08| C{Which device?}
     C -->|Android 64-bit| D["Download the<br/>arm64 APK below"]
-    C -->|Android 32-bit only| F["arm32 APK below<br/>(untested)"]
+    C -->|Android 32-bit only| F["arm32 APK below<br/>(played on a Galaxy S5+)"]
     C -->|Windows 64-bit| G["Windows zip below<br/>(preview)"]
     C -->|iPhone| E["iOS IPA below<br/>(work in progress, played on an iPhone 15)"]
 ```
@@ -92,7 +92,7 @@ flowchart LR
 | Device | Download |
 |---|---|
 | **Android 64-bit** (arm64, Android 7.0+) | **[Nightjar-Native-Nightly-Android-arm64.apk](https://github.com/st4rwhx/Resident-Evil-4-Native-Port/releases/latest/download/Nightjar-Native-Nightly-Android-arm64.apk)** · [release notes](https://github.com/st4rwhx/Resident-Evil-4-Native-Port/releases/latest) (latest build) |
-| **Android 32-bit only** (old devices) | [Nightjar-Native-Nightly-Android-arm32.apk](https://github.com/st4rwhx/Resident-Evil-4-Native-Port/releases/latest/download/Nightjar-Native-Nightly-Android-arm32.apk) · run once on a Galaxy S5+ (slow) |
+| **Android 32-bit only** (old devices) | [Nightjar-Native-Nightly-Android-arm32.apk](https://github.com/st4rwhx/Resident-Evil-4-Native-Port/releases/latest/download/Nightjar-Native-Nightly-Android-arm32.apk) · played on a Galaxy S5+ (slow, below 30 fps) |
 | iPhone / iPad (iOS 16+, sideload) | [Nightjar-Native-Nightly-iOS.ipa](https://github.com/st4rwhx/Resident-Evil-4-Native-Port/releases/latest/download/Nightjar-Native-Nightly-iOS.ipa) · built from the current sources, played on an iPhone 15 (work in progress, see the status table) |
 | **Windows 10 / 11, 64-bit** (preview) | [Nightjar-Native-Nightly-Windows-x64.zip](https://github.com/st4rwhx/Resident-Evil-4-Native-Port/releases/latest/download/Nightjar-Native-Nightly-Windows-x64.zip) · first native build, tried on one PC: read the release notes |
 | Linux | No native build yet |
@@ -336,7 +336,7 @@ All versions follow the strict **Bring Your Own Game (BYOG)** policy under the *
 | Platform | Architecture | Status | Graphics Backend | Audio Backend | Input Methods |
 |---|---|---|---|---|---|
 | **Android** | `arm64-v8a` (64-bit ARM) | Latest build (tested in an emulator; used by players on their phones) | OpenGL ES 3.0 | OpenSL ES | Dynamic Touch HUD, Bluetooth Gamepads
-| **Android** | `armeabi-v7a` (32-bit ARM) | Latest build; the 2026-12-01 #2 file was run once on a Galaxy S5+ (Android 9, debug disc): playable, about 12 fps in the first village area | OpenGL ES 3.0 | OpenSL ES | Dynamic Touch HUD, USB/OTG Gamepads |
+| **Android** | `armeabi-v7a` (32-bit ARM) | Latest build. Played on a Galaxy S5+ (Android 9, debug disc) with the 2026-12-01 #2 and 0.2.1 files: new game, first village area, attaché case; about 12.6 to 14.5 fps | OpenGL ES 3.0 | OpenSL ES | Dynamic Touch HUD, USB/OTG Gamepads |
 | **iOS** | `arm64` (iOS 16+) | **Work in progress**: boots, shows the game and plays sound; menu input, inventory, laser/effects and character selection are being fixed. Sideload only. The IPA of the latest build has not been tried on an iPhone yet | OpenGL ES (EAGL) | AudioUnit | Touch overlay |
 | **Windows** | `x86_64` | **First native preview** (2026-12-01 #2), tried on one PC with the USA discs: about 30 fps in the first village area. Saving, real controllers and mouse aiming are untested | OpenGL 3.3 | SDL2 | Keyboard and mouse, gamepads (untested) |
 | **Linux** | `x86_64` | **No build yet.** Not tried, not tested | n/a | n/a | n/a |
