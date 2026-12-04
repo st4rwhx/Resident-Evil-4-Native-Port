@@ -14,7 +14,7 @@ description: "Play Resident Evil 4 (GameCube) natively on Android, iPhone and Wi
 | Platform | State |
 |---|---|
 | Android 64-bit (arm64) | Latest build: [releases page](https://github.com/st4rwhx/Resident-Evil-4-Native-Port/releases/latest). Our tests are in an emulator; players use it on their phones |
-| Android 32-bit | Same release, **not tested**. For 32-bit-only devices: do not install it on a 64-bit phone |
+| Android 32-bit | Same release. Played on a Galaxy S5+ (slow, below 30 fps). For 32-bit-only devices: do not install it on a 64-bit phone |
 | iPhone / iPad | IPA on the [releases page](https://github.com/st4rwhx/Resident-Evil-4-Native-Port/releases/latest), built from the current sources, played on an iPhone 15 (work in progress) |
 | Windows 64-bit | First native preview, on the [releases page](https://github.com/st4rwhx/Resident-Evil-4-Native-Port/releases/latest) |
 | Linux | In progress, no build published yet |
