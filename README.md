@@ -4,7 +4,7 @@
 
 ![Nightjar — Resident Evil 4 Native Port](images/banner.jpg)
 
-# Resident Evil 4 native port for Android, iPhone and Windows — Nightjar
+# Resident Evil 4 native port for Android, iPhone, Windows and Linux — Nightjar
 ### Source port built on the game's decompilation. No emulator, no JIT. Bring your own disc.
 
 [![Latest build](https://img.shields.io/github/v/release/st4rwhx/Resident-Evil-4-Native-Port?include_prereleases&label=latest%20build&color=b3121b)](https://github.com/st4rwhx/Resident-Evil-4-Native-Port/releases)
@@ -59,7 +59,7 @@
 
 ---
 
-**Nightjar** is a native source port and standalone C++ engine runtime for **Resident Evil 4** (the 2005 Nintendo GameCube version, G4BE08 / G4BP08), built on a complete decompilation of the game, targeting **Android** and **iOS**. A first native Windows build is available as a preview; there is no Linux build yet. The earlier 0.1.x engine builds for PC are shared on the Discord. See the status table below for what works today on each platform.
+**Nightjar** is a native source port and standalone C++ engine runtime for **Resident Evil 4** (the 2005 Nintendo GameCube version, G4BE08 / G4BP08), built on a complete decompilation of the game, targeting **Android** and **iOS**. A first native Windows build is available as a preview; a Linux build is in progress (not published yet). The earlier 0.1.x engine builds for PC are shared on the Discord. See the status table below for what works today on each platform.
 
 **There is no emulator and no JIT.** The game code was decompiled from the GameCube PowerPC binary (a shared effort, see Credits) and is recompiled into native machine instructions (AArch64, ARMv7-A, x86_64, x86) executing directly on the host. GameCube hardware subsystems (GX graphics, AX audio DSP, DVD, OS, Pad) are re-implemented on top of modern platform APIs (OpenGL ES 3.0 / OpenGL 3.3 / OpenSL ES / AudioUnit / SDL2).
 
@@ -496,12 +496,12 @@ Please read [LEGAL.md](LEGAL.md) for full compliance and licensing guidelines.
 <a id="other-languages"></a>
 ## 🌍 In other languages
 
-- **日本語:** バイオハザード4（ゲームキューブ版）を Android・iPhone・Windows で動かすネイティブ移植です。ゲームのデコンパイルから作られており、エミュレーターではありません。ゲームディスクはご自身でご用意ください。
-- **中文:** 《生化危机4》（GameCube 版）的原生移植，基于游戏的反编译代码，可在 Android、iPhone 和 Windows 上运行。这不是模拟器，需要自备游戏光盘。
-- **Español:** port nativo de Resident Evil 4 (versión de GameCube) para Android, iPhone y Windows, creado a partir de la descompilación del juego. No es un emulador: necesitas tu propio disco.
-- **Português:** port nativo de Resident Evil 4 (versão de GameCube) para Android, iPhone e Windows, feito a partir da descompilação do jogo. Não é um emulador: você precisa do seu próprio disco.
-- **Français :** portage natif de Resident Evil 4 (version GameCube) pour Android, iPhone et Windows, construit à partir de la décompilation du jeu. Ce n'est pas un émulateur : il faut votre propre disque.
-- **Русский:** нативный порт Resident Evil 4 (версия для GameCube) для Android, iPhone и Windows, собранный из декомпиляции игры. Это не эмулятор: нужен собственный диск.
+- **日本語:** バイオハザード4（ゲームキューブ版）を Android・iPhone・Windows・Linux（準備中）で動かすネイティブ移植です。ゲームのデコンパイルから作られており、エミュレーターではありません。ゲームディスクはご自身でご用意ください。
+- **中文:** 《生化危机4》（GameCube 版）的原生移植，基于游戏的反编译代码，可在 Android、iPhone 和 Windows 上运行（Linux 版正在开发中）。这不是模拟器，需要自备游戏光盘。
+- **Español:** port nativo de Resident Evil 4 (versión de GameCube) para Android, iPhone, Windows y Linux (en preparación), creado a partir de la descompilación del juego. No es un emulador: necesitas tu propio disco.
+- **Português:** port nativo de Resident Evil 4 (versão de GameCube) para Android, iPhone, Windows e Linux (em preparação), feito a partir da descompilação do jogo. Não é um emulador: você precisa do seu próprio disco.
+- **Français :** portage natif de Resident Evil 4 (version GameCube) pour Android, iPhone, Windows et Linux (en préparation), construit à partir de la décompilation du jeu. Ce n'est pas un émulateur : il faut votre propre disque.
+- **Русский:** нативный порт Resident Evil 4 (версия для GameCube) для Android, iPhone, Windows и Linux (в разработке), собранный из декомпиляции игры. Это не эмулятор: нужен собственный диск.
 
 ---
 
