@@ -1,9 +1,9 @@
 ---
-title: "Resident Evil 4 (GameCube) native port for Android: Nightjar"
-description: "Nightjar is an experimental open source port of Resident Evil 4 (GameCube), built on the game's decompilation. Not an emulator. Current build: Android. You bring your own disc."
+title: "Resident Evil 4 native port for Android, iPhone and Windows: Nightjar"
+description: "Play Resident Evil 4 (GameCube) natively on Android, iPhone and Windows. Nightjar is an experimental port built on the game's decompilation. Not an emulator. Bring your own disc."
 ---
 
-# Resident Evil 4 (GameCube) native port: Nightjar
+# Resident Evil 4 native port for Android, iPhone and Windows: Nightjar
 
 **Nightjar** is an experimental open source (CC0) port of *Resident Evil 4* for the Nintendo GameCube, built on a complete decompilation of the game's code and compiled natively for your device. **It is not an emulator.** You supply your own legally dumped disc; nothing from the game is distributed here.
 
