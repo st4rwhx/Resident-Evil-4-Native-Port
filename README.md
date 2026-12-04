@@ -544,5 +544,12 @@ Donations are optional. Nothing is sold here: the downloads on this page are fre
 
 - **Discord**: Join our community for help, bug reports, and development discussions: [discord.gg/AXAzExECSv](https://discord.gg/AXAzExECSv)
 - **YouTube**: [AyanoWorld](https://www.youtube.com/@PSYCOWORLD), streams and videos
+- **Reddit**: discussions of the port, with videos and questions from players:
+  - [r/decomps: the RE4 GameCube port is now 100% native](https://www.reddit.com/r/decomps/comments/1wtfexc/my_native_re4_gamecube_port_is_now_100_native/)
+  - [r/AndroidNativePorts: Resident Evil 4 native port](https://www.reddit.com/r/AndroidNativePorts/comments/1x0rknr/resident_evil_4_native_port/)
+  - [r/residentevil4: Resident Evil 4 (2005) running natively](https://www.reddit.com/r/residentevil4/comments/1yaozfx/i_made_resident_evil_4_2005_run_natively_on/)
+  - [r/AndroidNativePorts: the native Android and iOS port](https://www.reddit.com/r/AndroidNativePorts/comments/1wy9ls6/my_native_re4_gamecube_native_android_ios_port_is/)
+  - [r/decomps: first run on Android](https://www.reddit.com/r/decomps/comments/1wpumsu/my_native_re4_gamecube_port_runs_on_android_first/)
+  - [r/AndroidNativePorts: native Android port at 60 fps](https://www.reddit.com/r/AndroidNativePorts/comments/1xhw5eq/resident_evil_4_native_android_port_60_fps/)
 - **Ko-fi**: [ko-fi.com/ayanoworld](https://ko-fi.com/ayanoworld)
 - **Bug Tracker**: Please submit issues through GitHub Issues. **Do NOT upload, link to, or share copyrighted game files or ROMs.**
