@@ -19,7 +19,7 @@ description: "Play Resident Evil 4 (GameCube) natively on Android, iPhone and Wi
 | Windows 64-bit | First native preview, on the [releases page](https://github.com/st4rwhx/Resident-Evil-4-Native-Port/releases/latest) |
 | Linux | In progress, no build published yet |
 
-Discs: the native build needs the Debug prototype (G4BE08, Nov 2004). USA and Europe retail discs are not supported by it yet; the earlier 0.1.x builds, shared on the Discord, play them.
+Discs: the native build plays the USA (G4BE08) and Europe (G4BP08) retail discs and the Debug prototype. Some parts still crash with retail discs (see the README).
 
 What works, known problems and how to install: see the [README](../README.md).
 
