@@ -11,3 +11,5 @@ baseurl: "/Resident-Evil-4-Native-Port"
 plugins:
   - jekyll-sitemap
   - jekyll-seo-tag
+webmaster_verifications:
+  google: "iEsEURmNCfaO7olC-g-4eCxFIhB_UqRTO7CQVC3ir2Q"
