@@ -6,3 +6,8 @@ exclude:
   - research
   - unit-notes.md
   - matching.md
+url: "https://st4rwhx.github.io"
+baseurl: "/Resident-Evil-4-Native-Port"
+plugins:
+  - jekyll-sitemap
+  - jekyll-seo-tag
