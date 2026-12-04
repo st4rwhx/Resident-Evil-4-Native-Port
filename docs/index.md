@@ -1,9 +1,9 @@
 ---
-title: "Resident Evil 4 native port for Android, iPhone and Windows"
-description: "Play Resident Evil 4 (GameCube) natively on Android, iPhone and Windows. Nightjar is an experimental port built on the game's decompilation. Not an emulator. Bring your own disc."
+title: "Resident Evil 4 native port for Android, iPhone, Windows and Linux"
+description: "Play Resident Evil 4 (GameCube) natively on Android, iPhone and Windows, Linux coming. Nightjar is an experimental port built on the game's decompilation. Not an emulator. Bring your own disc."
 ---
 
-# Resident Evil 4 native port for Android, iPhone and Windows: Nightjar
+# Resident Evil 4 native port for Android, iPhone, Windows and Linux: Nightjar
 
 **Nightjar** is an experimental open source (CC0) port of *Resident Evil 4* for the Nintendo GameCube, built on a complete decompilation of the game's code and compiled natively for your device. **It is not an emulator.** You supply your own legally dumped disc; nothing from the game is distributed here.
 
@@ -17,7 +17,7 @@ description: "Play Resident Evil 4 (GameCube) natively on Android, iPhone and Wi
 | Android 32-bit | Same release, **not tested**. For 32-bit-only devices: do not install it on a 64-bit phone |
 | iPhone / iPad | IPA on the [releases page](https://github.com/st4rwhx/Resident-Evil-4-Native-Port/releases/latest), built from the current sources, played on an iPhone 15 (work in progress) |
 | Windows 64-bit | First native preview, on the [releases page](https://github.com/st4rwhx/Resident-Evil-4-Native-Port/releases/latest) |
-| Linux | No native build |
+| Linux | In progress, no build published yet |
 
 Discs: the native build needs the Debug prototype (G4BE08, Nov 2004). USA and Europe retail discs are not supported by it yet; the earlier 0.1.x builds, shared on the Discord, play them.
 
