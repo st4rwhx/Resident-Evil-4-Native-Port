@@ -75,7 +75,7 @@ flowchart LR
     C -->|Android 64-bit| D["Download the<br/>arm64 APK below"]
     C -->|Android 32-bit only| F["arm32 APK below<br/>(untested)"]
     C -->|Windows 64-bit| G["Windows zip below<br/>(preview)"]
-    C -->|iPhone| E["iOS IPA below<br/>(not tried on an iPhone yet)"]
+    C -->|iPhone| E["iOS IPA below<br/>(work in progress, played on an iPhone 15)"]
 ```
 
 **1. Which disc do you have?**
@@ -91,7 +91,7 @@ flowchart LR
 |---|---|
 | **Android 64-bit** (arm64, Android 7.0+) | **[Nightjar-Native-Nightly-Android-arm64.apk](https://github.com/st4rwhx/Resident-Evil-4-Native-Port/releases/latest/download/Nightjar-Native-Nightly-Android-arm64.apk)** · [release notes](https://github.com/st4rwhx/Resident-Evil-4-Native-Port/releases/latest) (latest build) |
 | **Android 32-bit only** (old devices) | [Nightjar-Native-Nightly-Android-arm32.apk](https://github.com/st4rwhx/Resident-Evil-4-Native-Port/releases/latest/download/Nightjar-Native-Nightly-Android-arm32.apk) · run once on a Galaxy S5+ (slow) |
-| iPhone / iPad (iOS 16+, sideload) | [Nightjar-Native-Nightly-iOS.ipa](https://github.com/st4rwhx/Resident-Evil-4-Native-Port/releases/latest/download/Nightjar-Native-Nightly-iOS.ipa) · built from the current sources, **not tried on an iPhone yet** (see the status table) |
+| iPhone / iPad (iOS 16+, sideload) | [Nightjar-Native-Nightly-iOS.ipa](https://github.com/st4rwhx/Resident-Evil-4-Native-Port/releases/latest/download/Nightjar-Native-Nightly-iOS.ipa) · built from the current sources, played on an iPhone 15 (work in progress, see the status table) |
 | **Windows 10 / 11, 64-bit** (preview) | [Nightjar-Native-Nightly-Windows-x64.zip](https://github.com/st4rwhx/Resident-Evil-4-Native-Port/releases/latest/download/Nightjar-Native-Nightly-Windows-x64.zip) · first native build, tried on one PC: read the release notes |
 | Linux | No native build yet |
 
@@ -307,8 +307,9 @@ All versions follow the strict **Bring Your Own Game (BYOG)** policy under the *
 
 | Version | Release Date | Platforms | Key Highlights & Milestones |
 |---|---|---|---|
-| [**0.2.1 (nightly 2026-12-02)**](https://github.com/st4rwhx/Resident-Evil-4-Native-Port/releases/tag/nightly-20261202-1) | December 2, 2026 | Android 64-bit and 32-bit, iOS (not tried on an iPhone yet), Windows 64-bit (same file as 2026-12-01 #2) | Restyled home menu; "Wardrobe" renamed "Characters & Costumes" in every language. Faster rendering on old 32-bit phones (about 12.6 to 14.5 fps on a Galaxy S5+, same picture). |
-| [**0.2.0 (nightly 2026-12-01 #4)**](https://github.com/st4rwhx/Resident-Evil-4-Native-Port/releases/tag/nightly-20261201-4) | December 1, 2026 | Android 64-bit and 32-bit, iOS (not tried on an iPhone yet), Windows 64-bit (same file as #2) | The app now tells you at launch when a newer build is out and opens its download page on GitHub. Bug reports show the exact source version. Includes the fixes of #3, now also in the 32-bit file. |
+| [**0.2.2 (nightly 2026-12-04)**](https://github.com/st4rwhx/Resident-Evil-4-Native-Port/releases/tag/nightly-20261204-1) | December 4, 2026 | Android 64-bit and 32-bit, iOS, Windows 64-bit (rebuilt) | The game's own title logo on the home screen; startup about 8 s instead of 15; "Reset all settings"; 120 fps and Uncapped draw up to three in-between pictures; iPhone: x2/x4 resolution no longer shows the picture several times. |
+| [**0.2.1 (nightly 2026-12-02)**](https://github.com/st4rwhx/Resident-Evil-4-Native-Port/releases/tag/nightly-20261202-1) | December 2, 2026 | Android 64-bit and 32-bit, iOS, Windows 64-bit (same file as 2026-12-01 #2) | Restyled home menu; "Wardrobe" renamed "Characters & Costumes" in every language. Faster rendering on old 32-bit phones (about 12.6 to 14.5 fps on a Galaxy S5+, same picture). |
+| [**0.2.0 (nightly 2026-12-01 #4)**](https://github.com/st4rwhx/Resident-Evil-4-Native-Port/releases/tag/nightly-20261201-4) | December 1, 2026 | Android 64-bit and 32-bit, iOS, Windows 64-bit (same file as #2) | The app now tells you at launch when a newer build is out and opens its download page on GitHub. Bug reports show the exact source version. Includes the fixes of #3, now also in the 32-bit file. |
 | [**Nightly 2026-12-01 #3**](https://github.com/st4rwhx/Resident-Evil-4-Native-Port/releases/tag/nightly-20261201-3) | December 1, 2026 | Android 64-bit | Fixes Leon flickering and the ground not being drawn on some phones with a Mali GPU (reproduced and checked in an emulator, not yet on a Mali phone), and Leon sometimes invisible from launch on 64-bit Android. |
 | [**Nightly 2026-12-01 #2**](https://github.com/st4rwhx/Resident-Evil-4-Native-Port/releases/tag/nightly-20261201-2) | December 1, 2026 | Android 64-bit and 32-bit, Windows 64-bit (preview) | First native Windows build. Fixes stuttering sound on Android (measured in an emulator, not judged by ear), Krauser's invisible bow, and part of the radio picture on the USA disc. |
 | [**Nightly 2026-12-01**](https://github.com/st4rwhx/Resident-Evil-4-Native-Port/releases/tag/nightly-20261201) | December 1, 2026 | Android 64-bit and 32-bit (32-bit untested) | Fixes a crash with Krauser when opening the attaché case or on a radio call (the same code is in updates 2 and 3), and the thick haze that covered the screen close to the camera. |
