@@ -72,22 +72,14 @@
 
 ```mermaid
 flowchart LR
-    A{Which disc do you own?} -->|USA or Europe retail| B["Nightjar 0.1.9 on Discord<br/>to play"]
-    A -->|Debug prototype G4BE08| C{Which device?}
+    A["Your disc:<br/>USA, Europe or Debug prototype"] --> C{Which device?}
     C -->|Android 64-bit| D["Download the<br/>arm64 APK below"]
     C -->|Android 32-bit only| F["arm32 APK below<br/>(played on a Galaxy S5+)"]
     C -->|Windows 64-bit| G["Windows zip below<br/>(preview)"]
     C -->|iPhone| E["iOS IPA below<br/>(work in progress, played on an iPhone 15)"]
 ```
 
-**1. Which disc do you have?**
-
-| Your disc | What to download |
-|---|---|
-| **USA or Europe retail disc** (what most people own) | **Nightjar 0.1.9**, on the [Discord](https://discord.gg/AXAzExECSv) |
-| **Debug prototype disc (G4BE08)**, or you want the experimental native core | The native build below |
-
-**2. Which device?**
+The native build reads your own disc: **USA (G4BE08), Europe (G4BP08)** or the Debug prototype. Pick the file for your device:
 
 | Device | Download |
 |---|---|
@@ -97,7 +89,7 @@ flowchart LR
 | **Windows 10 / 11, 64-bit** (preview) | [Nightjar-Native-Nightly-Windows-x64.zip](https://github.com/st4rwhx/Resident-Evil-4-Native-Port/releases/latest/download/Nightjar-Native-Nightly-Windows-x64.zip) · first native build, tried on one PC: read the release notes |
 | Linux | No native build yet |
 
-Why two tracks: the native core in this repository is built from the Debug prototype. With USA and Europe retail discs it is **not supported yet**: with the 2026-11-30 builds, only the beginning of the game has been tried with the USA disc, in an emulator. The 0.1.9 builds do play USA and Europe discs, but they contain game code translated from the retail discs, so they are closed and are **not hosted on GitHub**: that is why they stay on the Discord. They will not be updated while the native core catches up. Nothing from the game is shipped in this repository: you always bring your own disc.
+About discs: the native core is built from the decompilation of the Debug prototype, and adapted to the USA and Europe retail discs, which differ in about one function in five. It has been played with the USA disc (Android emulator, Windows PC) and the Europe disc (iPhone 15, Windows PC); some parts still crash, see [Known problems](#status). The older closed 0.1.9 builds stay on the Discord and are no longer updated. Nothing from the game is shipped in this repository: you always bring your own disc.
 
 > [!WARNING]
 > **Do not install the 32-bit file on a 64-bit phone: the game breaks there.** Almost every phone from the last several years is 64-bit. The new 32-bit file shows a warning and stops on such a phone; older 32-bit files do not.
@@ -392,8 +384,8 @@ Nightjar is under heavy development. What is verified today, and what is not:
 | Area | State |
 |---|---|
 | Debug prototype disc (G4BE08, Nov 2004) | The reference: code and data match. Last tried with the earlier 2026-11-30 build, in an emulator: new game, first village area, inventory and first Ganado cutscene with Leon, Ashley, HUNK and Wesker. The 2026-12-01 #2 32-bit build was tried once with this disc on a Galaxy S5+: new game, attaché case, pause menu, map, aiming and one shot. The 64-bit and Windows builds of 2026-12-01 have not been tried with it |
-| USA retail disc | **Not supported yet.** Nightly 2026-12-01 #2, in an emulator, with Krauser: new game, pause menu, map and attaché case open and close without crashing, and the radio call with Hunnigan plays to the end (started by a test command); with Leon: new game, case, pause menu and map. The Windows preview was tried with the USA discs on one PC (new game, walking, inventory). On earlier builds of this work: the first Ganado cutscene with Leon, Ashley, HUNK, Wesker and Krauser, and a radio call with Leon, Ashley, HUNK and Wesker. **The map is empty** and some texts are wrong. The rest of the game is **not verified**: the native code comes from the Debug prototype, and retail discs differ in about one function in five |
-| Europe retail disc | Accepted by the launcher; native core support just added, **untested** |
+| USA retail disc | **Playable, with known crashes** (the map; the end of the cutscene when the village bell rings). Nightly 2026-12-01 #2, in an emulator, with Krauser: new game, pause menu, map and attaché case open and close without crashing, and the radio call with Hunnigan plays to the end (started by a test command); with Leon: new game, case, pause menu and map. The Windows preview was tried with the USA discs on one PC (new game, walking, inventory). On earlier builds of this work: the first Ganado cutscene with Leon, Ashley, HUNK, Wesker and Krauser, and a radio call with Leon, Ashley, HUNK and Wesker. Some texts are wrong. The rest of the game is **not verified**: the native code comes from the Debug prototype, and retail discs differ in about one function in five |
+| Europe retail disc | **Playable, with known crashes.** Played on an iPhone 15 up to the binoculars in the village, where the game crashes (iPhone only, being investigated); first launch and game start tried on a Windows PC |
 | Android | The most tested platform. Players use the 64-bit build on their phones; our own tests of it are in an emulator. On some phones with a Mali GPU, Leon and the ground were not drawn: fixed in 2026-12-01 #3 (checked in an emulator, waiting for player confirmation); the 32-bit build of 2026-12-01 #2 has been run once on a Galaxy S5+. Ada and Luis are hidden for now. Wide screens are not filled yet. There is no native Linux build yet; the Windows 64-bit build is a first preview |
 | iOS | Work in progress: the app starts, extracts the disc, shows the game and plays sound; menu input, inventory, laser/effects, 60 fps and character selection are known problems being fixed. An IPA built from the current sources is attached to the latest release; it has **not been tried on an iPhone yet** |
 | Speed | Galaxy S5+: about 12 fps with the 2026-12-01 #2 32-bit build (first village area, debug disc); about 17 fps was measured on 23 Nov 2026 with an earlier build, in conditions we have not reproduced. Windows preview: about 30 fps on one PC (GeForce GTX 1660 Ti). 30 fps is the target. Other devices: not measured yet |
@@ -408,7 +400,7 @@ Nightjar is under heavy development. What is verified today, and what is not:
 <a id="quick-start"></a>
 ## 🕹️ Quick Start (Playing)
 
-**First, [download the right file](#download).** The steps below are for the native Android build. For a USA or Europe retail disc, use 0.1.9 from the [Discord](https://discord.gg/AXAzExECSv).
+**First, [download the right file](#download).** The steps below are for the native Android build. They work with the USA, Europe and Debug prototype discs.
 
 1. Download **[the APK](https://github.com/st4rwhx/Resident-Evil-4-Native-Port/releases/latest/download/Nightjar-Native-Nightly-Android-arm64.apk)** (no account needed).
 2. Install it. Allow installing from this source when Android asks. If an earlier nightly is installed, install over it: **do not uninstall first**, that erases your data.
@@ -471,7 +463,7 @@ Nightjar uses GameCube memory card raw images (<code>.raw</code>), so a Dolphin 
 <details>
 <summary><b>Which game versions are supported?</b></summary>
 <br>
-The native core is built from the decompilation of the **Debug prototype (G4BE08, 25 Nov 2004)**: with that disc, code and data match. **USA retail (G4BE08)** is recognised by the launcher but is **not supported yet** (only the beginning of the game has been tried, in an emulator): retail discs differ from the Debug prototype in about one function in five. **Europe retail (G4BP08)** is accepted by the launcher but has not been tested on the native core yet. Disc 1 and Disc 2, formats `.iso`, `.gcm`, `.rvz`.
+The native core is built from the decompilation of the **Debug prototype (G4BE08, 25 Nov 2004)**: with that disc, code and data match. **USA retail (G4BE08)** and **Europe retail (G4BP08)** are played with the same native build: retail discs differ from the Debug prototype in about one function in five, adapted one by one, and some parts still crash (see the status table). Disc 1 and Disc 2, formats `.iso`, `.gcm`, `.rvz`.
 </details>
 
 <details>
