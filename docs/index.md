@@ -23,6 +23,8 @@ Discs: the native build needs the Debug prototype (G4BE08, Nov 2004). USA and Eu
 
 What works, known problems and how to install: see the [README](../README.md).
 
+Discussed on Reddit: [r/decomps](https://www.reddit.com/r/decomps/comments/1wtfexc/my_native_re4_gamecube_port_is_now_100_native/), [r/AndroidNativePorts](https://www.reddit.com/r/AndroidNativePorts/comments/1x0rknr/resident_evil_4_native_port/), [r/residentevil4](https://www.reddit.com/r/residentevil4/comments/1yaozfx/i_made_resident_evil_4_2005_run_natively_on/).
+
 ## Credits
 
 The game was decompiled by the community: the complete matching decompilation is the work of [adonis-singh](https://github.com/adonis-singh/re4) (CC0), and the first decompilation work of this project (debug symbol recovery, first byte-identical matches) is by st4rwhx. Nightjar's port layer, engine and platforms are by st4rwhx. *Resident Evil* is a trademark of Capcom. This project is not affiliated with or endorsed by Capcom or Nintendo.
