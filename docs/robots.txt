@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://st4rwhx.github.io/Resident-Evil-4-Native-Port/sitemap.xml
