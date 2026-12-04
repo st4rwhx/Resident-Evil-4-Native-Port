@@ -4,7 +4,7 @@
 
 ![Nightjar — Resident Evil 4 Native Port](images/banner.jpg)
 
-# Nightjar: Resident Evil 4 (GameCube) native port for Android and iPhone
+# Resident Evil 4 native port for Android, iPhone and Windows — Nightjar
 ### Source port built on the game's decompilation. No emulator, no JIT. Bring your own disc.
 
 [![Latest build](https://img.shields.io/github/v/release/st4rwhx/Resident-Evil-4-Native-Port?include_prereleases&label=latest%20build&color=b3121b)](https://github.com/st4rwhx/Resident-Evil-4-Native-Port/releases)
@@ -59,7 +59,7 @@
 
 ---
 
-**Nightjar** is a native source port and standalone C++ engine runtime for **Resident Evil 4 (Nintendo GameCube, G4BE08 / G4BP08)**, built on a complete decompilation of the game, targeting **Android** and **iOS**. A first native Windows build is available as a preview; there is no Linux build yet. The earlier 0.1.x engine builds for PC are shared on the Discord. See the status table below for what works today on each platform.
+**Nightjar** is a native source port and standalone C++ engine runtime for **Resident Evil 4** (the 2005 Nintendo GameCube version, G4BE08 / G4BP08), built on a complete decompilation of the game, targeting **Android** and **iOS**. A first native Windows build is available as a preview; there is no Linux build yet. The earlier 0.1.x engine builds for PC are shared on the Discord. See the status table below for what works today on each platform.
 
 **There is no emulator and no JIT.** The game code was decompiled from the GameCube PowerPC binary (a shared effort, see Credits) and is recompiled into native machine instructions (AArch64, ARMv7-A, x86_64, x86) executing directly on the host. GameCube hardware subsystems (GX graphics, AX audio DSP, DVD, OS, Pad) are re-implemented on top of modern platform APIs (OpenGL ES 3.0 / OpenGL 3.3 / OpenSL ES / AudioUnit / SDL2).
 
@@ -488,6 +488,20 @@ Please read [LEGAL.md](LEGAL.md) for full compliance and licensing guidelines.
 - *Nintendo GameCube* is a registered trademark of **Nintendo Co., Ltd.**
 - This project is an independent fan-made preservation initiative and is **not affiliated with, endorsed by, or sponsored by Capcom or Nintendo**.
 - The reverse-engineered source code in this repository is dedicated to the public domain under the **Creative Commons Zero (CC0 1.0) Universal License**.
+
+---
+
+<p align="right"><a href="#top">⬆️ Back to top</a></p>
+
+<a id="other-languages"></a>
+## 🌍 In other languages
+
+- **日本語:** バイオハザード4（ゲームキューブ版）を Android・iPhone・Windows で動かすネイティブ移植です。ゲームのデコンパイルから作られており、エミュレーターではありません。ゲームディスクはご自身でご用意ください。
+- **中文:** 《生化危机4》（GameCube 版）的原生移植，基于游戏的反编译代码，可在 Android、iPhone 和 Windows 上运行。这不是模拟器，需要自备游戏光盘。
+- **Español:** port nativo de Resident Evil 4 (versión de GameCube) para Android, iPhone y Windows, creado a partir de la descompilación del juego. No es un emulador: necesitas tu propio disco.
+- **Português:** port nativo de Resident Evil 4 (versão de GameCube) para Android, iPhone e Windows, feito a partir da descompilação do jogo. Não é um emulador: você precisa do seu próprio disco.
+- **Français :** portage natif de Resident Evil 4 (version GameCube) pour Android, iPhone et Windows, construit à partir de la décompilation du jeu. Ce n'est pas un émulateur : il faut votre propre disque.
+- **Русский:** нативный порт Resident Evil 4 (версия для GameCube) для Android, iPhone и Windows, собранный из декомпиляции игры. Это не эмулятор: нужен собственный диск.
 
 ---
 
