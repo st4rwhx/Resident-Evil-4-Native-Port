@@ -1,5 +1,5 @@
 ---
-title: "Resident Evil 4 Android port (APK): native port of the GameCube version — Nightjar"
+title: "Resident Evil 4 Android port (APK): native port of the GameCube version"
 description: "Nightjar is a free Resident Evil 4 port for Android: the 2005 GameCube version compiled natively for ARM phones from the game's decompilation. APK for 64-bit and 32-bit, no emulator. Bring your own disc."
 permalink: /android/
 ---
