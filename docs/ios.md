@@ -1,5 +1,5 @@
 ---
-title: "Resident Evil 4 on iPhone and iPad: native iOS port (IPA) — Nightjar"
+title: "Resident Evil 4 on iPhone and iPad: native iOS port (IPA)"
 description: "Play Resident Evil 4 (2005, GameCube version) on iPhone and iPad with Nightjar, a native iOS port built from the game's decompilation. Free IPA to sideload, no emulator, no JIT. Bring your own disc."
 permalink: /ios/
 ---
