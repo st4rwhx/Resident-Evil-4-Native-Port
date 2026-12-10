@@ -1,5 +1,5 @@
 ---
-title: "Resident Evil 4 port for Android, iPhone and PC: native GameCube port — Nightjar"
+title: "Resident Evil 4 port for Android, iPhone and PC: native GameCube port"
 description: "Play Resident Evil 4 (GameCube) natively on Android, iPhone and Windows, Linux coming. Nightjar is an experimental port built on the game's decompilation. Not an emulator. Bring your own disc."
 ---
 
